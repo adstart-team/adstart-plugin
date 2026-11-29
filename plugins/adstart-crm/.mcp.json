@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "adstart": {
+      "type": "http",
+      "url": "https://mcp.adstart.cloud/mcp"
+    }
+  }
+}

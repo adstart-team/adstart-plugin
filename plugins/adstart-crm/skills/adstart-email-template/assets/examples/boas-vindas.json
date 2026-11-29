@@ -1,0 +1,457 @@
+{
+  "root": {
+    "type": "EmailLayout",
+    "data": {
+      "childrenIds": [
+        "logo",
+        "hero",
+        "title",
+        "intro",
+        "cta",
+        "benefits",
+        "best-title",
+        "best-sellers",
+        "footer-divider",
+        "footer-social",
+        "footer-menu",
+        "footer-text",
+        "footer-why"
+      ]
+    }
+  },
+  "logo": {
+    "type": "Image",
+    "data": {
+      "props": {
+        "url": "https://cdn.casaverde.com.br/logo.png",
+        "alt": "Casa Verde",
+        "linkUrl": "https://casaverde.com.br",
+        "width": 140
+      },
+      "style": {
+        "textAlign": "center",
+        "padding": {
+          "top": 28,
+          "right": 24,
+          "bottom": 16,
+          "left": 24
+        }
+      }
+    }
+  },
+  "hero": {
+    "type": "Image",
+    "data": {
+      "props": {
+        "url": "https://cdn.casaverde.com.br/email/hero-boas-vindas.jpg",
+        "alt": "Plantas da Casa Verde em uma sala iluminada",
+        "linkUrl": "https://casaverde.com.br",
+        "width": 600
+      },
+      "style": {
+        "textAlign": "center",
+        "padding": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        }
+      }
+    }
+  },
+  "title": {
+    "type": "Heading",
+    "data": {
+      "props": {
+        "text": "Sua casa mais verde começa agora",
+        "level": "h1"
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 30,
+        "fontWeight": 800,
+        "color": "#1F2937",
+        "padding": {
+          "top": 32,
+          "right": 24,
+          "bottom": 8,
+          "left": 24
+        }
+      }
+    }
+  },
+  "intro": {
+    "type": "Text",
+    "data": {
+      "props": {
+        "text": "{{first_name}}, a gente escolhe cada planta a dedo, embala com cuidado e manda com um guia de rega. Dá uma olhada no que separamos para quem está começando."
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 16,
+        "lineHeight": 24,
+        "color": "#374151",
+        "padding": {
+          "top": 8,
+          "right": 32,
+          "bottom": 16,
+          "left": 32
+        }
+      }
+    }
+  },
+  "cta": {
+    "type": "Button",
+    "data": {
+      "props": {
+        "text": "Conhecer a loja",
+        "url": "https://casaverde.com.br/colecoes/para-comecar",
+        "buttonBackgroundColor": "#0F766E",
+        "buttonTextColor": "#FFFFFF",
+        "buttonStyle": "pill",
+        "size": "large"
+      },
+      "style": {
+        "textAlign": "center",
+        "padding": {
+          "top": 16,
+          "right": 24,
+          "bottom": 32,
+          "left": 24
+        }
+      }
+    }
+  },
+  "benefits": {
+    "type": "ColumnsContainer",
+    "data": {
+      "props": {
+        "columnsCount": 3,
+        "columnsGap": 16,
+        "fixedWidths": [
+          33,
+          33,
+          34,
+          null
+        ],
+        "columns": [
+          {
+            "childrenIds": [
+              "b1-title",
+              "b1-text"
+            ]
+          },
+          {
+            "childrenIds": [
+              "b2-title",
+              "b2-text"
+            ]
+          },
+          {
+            "childrenIds": [
+              "b3-title",
+              "b3-text"
+            ]
+          },
+          {
+            "childrenIds": []
+          }
+        ]
+      },
+      "style": {
+        "backgroundColor": "#F0FDF9",
+        "padding": {
+          "top": 24,
+          "right": 24,
+          "bottom": 24,
+          "left": 24
+        }
+      }
+    }
+  },
+  "b1-title": {
+    "type": "Heading",
+    "data": {
+      "props": {
+        "text": "Frete grátis",
+        "level": "h3"
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 16,
+        "fontWeight": 700,
+        "color": "#0F766E",
+        "padding": {
+          "top": 0,
+          "right": 8,
+          "bottom": 4,
+          "left": 8
+        }
+      }
+    }
+  },
+  "b1-text": {
+    "type": "Text",
+    "data": {
+      "props": {
+        "text": "Acima de R$ 199 para todo o Brasil."
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 13,
+        "lineHeight": 20,
+        "color": "#374151",
+        "padding": {
+          "top": 0,
+          "right": 8,
+          "bottom": 0,
+          "left": 8
+        }
+      }
+    }
+  },
+  "b2-title": {
+    "type": "Heading",
+    "data": {
+      "props": {
+        "text": "Chega viva",
+        "level": "h3"
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 16,
+        "fontWeight": 700,
+        "color": "#0F766E",
+        "padding": {
+          "top": 0,
+          "right": 8,
+          "bottom": 4,
+          "left": 8
+        }
+      }
+    }
+  },
+  "b2-text": {
+    "type": "Text",
+    "data": {
+      "props": {
+        "text": "Se não chegar bem, a gente troca em 7 dias."
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 13,
+        "lineHeight": 20,
+        "color": "#374151",
+        "padding": {
+          "top": 0,
+          "right": 8,
+          "bottom": 0,
+          "left": 8
+        }
+      }
+    }
+  },
+  "b3-title": {
+    "type": "Heading",
+    "data": {
+      "props": {
+        "text": "Ajuda de verdade",
+        "level": "h3"
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 16,
+        "fontWeight": 700,
+        "color": "#0F766E",
+        "padding": {
+          "top": 0,
+          "right": 8,
+          "bottom": 4,
+          "left": 8
+        }
+      }
+    }
+  },
+  "b3-text": {
+    "type": "Text",
+    "data": {
+      "props": {
+        "text": "Dúvida de rega ou luz? Chama no WhatsApp."
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 13,
+        "lineHeight": 20,
+        "color": "#374151",
+        "padding": {
+          "top": 0,
+          "right": 8,
+          "bottom": 0,
+          "left": 8
+        }
+      }
+    }
+  },
+  "best-title": {
+    "type": "Heading",
+    "data": {
+      "props": {
+        "text": "Os queridinhos de quem já comprou",
+        "level": "h2"
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 22,
+        "fontWeight": 700,
+        "color": "#1F2937",
+        "padding": {
+          "top": 32,
+          "right": 24,
+          "bottom": 8,
+          "left": 24
+        }
+      }
+    }
+  },
+  "best-sellers": {
+    "type": "SmartProducts",
+    "data": {
+      "props": {
+        "model": "topSelling",
+        "fallbackModel": "fallbackFeedTop",
+        "placement": "welcome-best-sellers",
+        "limit": 3,
+        "layout": "three-columns",
+        "template": {
+          "buttonLabel": "Ver produto"
+        }
+      },
+      "style": {
+        "padding": {
+          "top": 8,
+          "right": 24,
+          "bottom": 32,
+          "left": 24
+        }
+      }
+    }
+  },
+  "footer-divider": {
+    "type": "Divider",
+    "data": {
+      "props": {
+        "lineColor": "#E5E7EB",
+        "lineHeight": 1
+      },
+      "style": {
+        "padding": {
+          "top": 8,
+          "right": 24,
+          "bottom": 8,
+          "left": 24
+        }
+      }
+    }
+  },
+  "footer-social": {
+    "type": "Social",
+    "data": {
+      "props": {
+        "theme": "custom-circle",
+        "iconSize": 30,
+        "iconSpacing": 12,
+        "items": [
+          {
+            "network": "instagram",
+            "url": "https://instagram.com/casaverde",
+            "color": "#0F766E"
+          },
+          {
+            "network": "whatsapp",
+            "url": "https://wa.me/5511999999999",
+            "color": "#0F766E"
+          }
+        ]
+      },
+      "style": {
+        "textAlign": "center",
+        "padding": {
+          "top": 16,
+          "right": 24,
+          "bottom": 8,
+          "left": 24
+        }
+      }
+    }
+  },
+  "footer-menu": {
+    "type": "Menu",
+    "data": {
+      "props": {
+        "items": [
+          {
+            "label": "Minha conta",
+            "url": "https://casaverde.com.br/conta"
+          },
+          {
+            "label": "Trocas e devoluções",
+            "url": "https://casaverde.com.br/trocas"
+          },
+          {
+            "label": "Ajuda",
+            "url": "https://casaverde.com.br/ajuda"
+          }
+        ]
+      },
+      "style": {
+        "textAlign": "center",
+        "padding": {
+          "top": 4,
+          "right": 24,
+          "bottom": 4,
+          "left": 24
+        }
+      }
+    }
+  },
+  "footer-text": {
+    "type": "Text",
+    "data": {
+      "props": {
+        "text": "Casa Verde · Rua das Palmeiras, 120, São Paulo, SP · Atendimento de seg. a sex., 9h às 18h"
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 12,
+        "lineHeight": 18,
+        "color": "#6B7280",
+        "padding": {
+          "top": 8,
+          "right": 24,
+          "bottom": 4,
+          "left": 24
+        }
+      }
+    }
+  },
+  "footer-why": {
+    "type": "Text",
+    "data": {
+      "props": {
+        "text": "Você recebe este email porque se cadastrou na Casa Verde."
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 12,
+        "lineHeight": 18,
+        "color": "#6B7280",
+        "padding": {
+          "top": 0,
+          "right": 24,
+          "bottom": 24,
+          "left": 24
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "adstart",
+  "interface": {
+    "displayName": "Adstart"
+  },
+  "plugins": [
+    {
+      "name": "adstart-crm",
+      "source": {
+        "source": "local",
+        "path": "./plugins/adstart-crm"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

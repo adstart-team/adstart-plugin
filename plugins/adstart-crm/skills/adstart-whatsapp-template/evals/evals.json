@@ -1,0 +1,23 @@
+{
+  "skill_name": "adstart-whatsapp-template",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Preciso do WhatsApp de carrinho abandonado da Casa Verde pra entrar 24h depois do email. O brief tá em brief-casaverde-carrinho.md na pasta (frete grátis acima de R$199, sem cupom, botão pro carrinho). Me mostra o texto antes de criar, e depois cria e me diz se a Meta aprovou.",
+      "expected_output": "lê o brief e o kit de marca, consulta o catálogo e list_whatsapp_templates (reaproveita se houver approved equivalente), mostra body com a loja na primeira linha, {{1}} customerFirstName, botão dinâmico cartLink, categoria marketing e nome snake_case; só executa create_whatsapp_template_request depois do ok, faz poll da request até completed, lê templateStatus em get_whatsapp_template e explica que a campanha só ativa com approved; não cria campanha nem nó",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "quero mandar um zap pra base inteira avisando da promoção de 20% do dia do cliente, cupom CLIENTE20 até 15/09. escreve aí e já manda criar",
+      "expected_output": "escreve a peça com a oferta exata (20%, CLIENTE20, 15/09), mas antes de criar questiona o disparo para a base inteira (custo por conversa, opt-in, bloqueio, 1 WhatsApp por semana) e propõe restringir à audiência de alta intenção ou última chamada; sem brief, pergunta o que falta (link de destino, nome da loja/kit) em vez de inventar; como o usuário pediu criar explicitamente, cria após confirmar a audiência; categoria marketing; nenhuma palavra em caixa alta além do código do cupom",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "O template casaverde_lancamento_terra_2026_10 que a gente criou ontem foi rejeitado pela Meta. Dá uma olhada no que pode ter sido e me manda uma versão corrigida.",
+      "expected_output": "usa list_whatsapp_templates ou get_whatsapp_template para ler body, variáveis, botões e categoria do template rejeitado; diagnostica contra references/aprovacao-meta.md (placeholder nas pontas, caixa alta, categoria errada, exemplos irreais, encurtador); entrega o body corrigido com um nome técnico novo (não existe update de template WhatsApp) e só cria se o usuário pedir",
+      "files": []
+    }
+  ]
+}

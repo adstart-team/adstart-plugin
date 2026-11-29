@@ -1,0 +1,23 @@
+{
+  "skill_name": "adstart-journey-builder",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Monta a campanha de carrinho abandonado da Casa Verde conforme o brief brief-casa-verde-carrinho.md: email em 1h (template já publicado, id no brief), WhatsApp 24h depois se o carrinho continuar aberto (template aprovado, id no brief) e SMS em 48h como última chamada. Só rascunho, não ativa.",
+      "expected_output": "Lê o brief, confere pelo MCP o status do email (published), do WhatsApp (approved) e a existência do SMS, procura campanha igual em list_message_campaigns com statuses explícitos, mostra o grafo em texto para aprovação, cria o rascunho com scheduling continuous e trigger cart, nós wait 3600 → customerCartIsOpen → email → wait 82800 → customerCartIsOpen → isInBusinessHours → WhatsApp → wait 86400 → customerCartIsOpen → isInBusinessHours → SMS, com setAsInitialNode no primeiro wait e edgeOptions nos ramos; lê get_message_campaign_graph, confere decisionEdgeValue, entrega o checklist e escreve o id no brief. Não chama update_message_campaign com status active.",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "A campanha do Dia das Mães (id no brief) já está pronta com a audiência de Fiéis. Quero a mesma campanha rodando para a audiência de Em risco, com o email de abertura trocado pelo template com cupom (id no brief), e agendada pra 29/04 às 9h. Pode criar.",
+      "expected_output": "Lê o grafo da campanha original, usa duplicate_message_campaign com o novo audienceId, name com o novo segmento, scheduling once e scheduledTime 2026-04-29T12:00:00.000Z (explica a conversão de Brasília para UTC), troca o template do nó inicial do clone com update_message_campaign_flow_node, relê o grafo do clone, confere customersCount da audiência Em risco e notPurchasedDaysAgo 7 nos filtros, entrega o checklist com a observação de que Em risco pode receber cupom até 15% conforme a política, e não ativa.",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "liga uma régua de boas-vindas pra quem se cadastrar a partir de agora: 3 emails (ids: EM1, EM2, EM3) em 7 dias, parando se a pessoa comprar. a audiência de leads é a aud_leads. pode subir e já ativar",
+      "expected_output": "Cria o rascunho com trigger audience, audienceId aud_leads, scheduling continuous e audienceEnrollmentMode newMembersOnly; grafo email1 → wait 172800 → isCustomerPlacedOrder → [false] email2 → wait 259200 → isCustomerPlacedOrder → [false] email3; confere o grafo. Antes de ativar, roda o checklist: se algum dos 3 emails não estiver published ou a audiência não estiver READY, não ativa e diz o que falta; se tudo estiver ok, como o pedido de ativar foi explícito, chama update_message_campaign status active e avisa que entryMode/cooldown e domínio de envio se conferem na interface.",
+      "files": []
+    }
+  ]
+}

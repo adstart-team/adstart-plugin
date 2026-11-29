@@ -1,0 +1,23 @@
+{
+  "skill_name": "adstart-push-template",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Monta o push de reforço da Semana do Verão da Casa Verde pra sair às 15h do dia da abertura. O brief tá em brief-casaverde-semana-do-verao.md (15% com VERAO15 até domingo, link casaverde.com.br/verao). O logo é https://casaverde.com.br/logo-192.png. Pode criar.",
+      "expected_output": "lê o brief e o kit de marca; entrega título ≤ 40 e corpo ≤ 90 com as contagens, oferta e prazo iguais ao brief, url da coleção com as UTMs do brief (utm_source=push), icon com o logo, pergunta ou registra pendência do badge; cria com create_push_template porque o usuário pediu, lê o template de volta para conferir url/icon/badge, devolve pushNotificationTemplateId e diz que o nó é do adstart-journey-builder com horário 8h-21h e só para quem aceitou push",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "a gente não tem email configurado ainda, dá pra fazer a campanha de carrinho abandonado só com push? escreve o push",
+      "expected_output": "explica que push nunca é a única peça (base pequena, entrega não confirmada) e propõe email como peça principal via adstart-email-template, mantendo o push como lembrete de 1 a 2 h; ainda assim entrega o push de carrinho com título/corpo contados, sem oferta, url fixa do carrinho da loja (link dinâmico não verificado) e pergunta a URL do carrinho e o logo em vez de inventar; não cria sem pedido explícito",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Revisa esse push antes de eu criar: título 'OFERTA IMPERDÍVEL: Olá {{1}}, aproveite nossa super promoção de verão!' e corpo 'Clique aqui para ver todas as ofertas da Casa Verde com até 15% de desconto usando o cupom VERAO15 válido até domingo. Link: https://casaverde.com.br/verao'",
+      "expected_output": "aponta título acima de 40 e corpo acima de 90 (com contagens), caixa alta, 'imperdível', 'Clique aqui', nome no título sem fallback, link no corpo (deve ir na url) e falta de UTM; entrega a versão corrigida (ex.: título '15% off até domingo', corpo com cupom e prazo) com contagens e url com UTM; não executa create_push_template porque o usuário disse 'antes de eu criar'",
+      "files": []
+    }
+  ]
+}

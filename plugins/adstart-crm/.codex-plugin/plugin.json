@@ -1,0 +1,38 @@
+{
+  "name": "adstart-crm",
+  "version": "1.3.0",
+  "description": "22 skills para montar e operar, de ponta a ponta, o CRM de qualquer loja a que você tem acesso na Adstart, pelo MCP da Adstart: dossiê 360 e RFM, estratégia, calendário, audiências, peças de email, WhatsApp, SMS, push e onsite, jornadas multicanal e reviews de campanha, atendimento e performance.",
+  "author": {
+    "name": "Adstart",
+    "url": "https://adstart.com.br"
+  },
+  "homepage": "https://adstart.com.br",
+  "keywords": [
+    "adstart",
+    "crm",
+    "e-commerce",
+    "email",
+    "whatsapp",
+    "rfm",
+    "campanhas",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Adstart CRM",
+    "shortDescription": "CRM de e-commerce de ponta a ponta pelo MCP da Adstart",
+    "longDescription": "O adstart-crm trabalha como um gestor sênior de CRM de e-commerce. Lê a operação da loja pelo MCP da Adstart (pedidos, clientes, catálogo, estoque, navegação, campanhas, atendimento), monta o dossiê com RFM e oportunidades ranqueadas, escreve a estratégia e o calendário, cria audiências, peças de email, WhatsApp, SMS, push e popups, monta as jornadas multicanal como rascunho e mede o resultado. Para em quatro portões de aprovação (diagnóstico, plano, peças, ativação) e nunca ativa nada sem pedido explícito. Serve para qualquer loja que o acesso de quem usa libera, uma ou várias: pergunta em quais a pessoa atua, guarda a escolha e trata cada loja em separado. Requer o MCP da Adstart conectado com o login de quem usa.",
+    "developerName": "Adstart",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://adstart.com.br",
+    "defaultPrompt": [
+      "Monta o CRM da minha loja na Adstart do zero.",
+      "Faz o dossiê 360 da minha loja e mostra as oportunidades de CRM.",
+      "Planeja as campanhas do próximo trimestre."
+    ]
+  }
+}

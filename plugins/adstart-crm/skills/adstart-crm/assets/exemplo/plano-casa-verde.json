@@ -1,0 +1,789 @@
+{
+ "plano": {
+  "etiqueta": "Adstart · Plano de CRM · versão 1 · 16/11/2026",
+  "titulo": "Black Friday e Natal com a base que já compra.",
+  "titulo_dim": "Montado a partir do raio-x de 10/11 e das decisões do portão 2.",
+  "lead": "Cada envio nasce do público: o que a pessoa comprou define o tema, a oferta e os produtos. Clique num dia do calendário para ver o que sai, para quem, a que horas e como chega.",
+  "destaques": [
+   "9 envios de 17/11 a 22/12",
+   "3 automações em rascunho",
+   "cupom BF30 confirmado em 15/11"
+  ],
+  "ano": 2026,
+  "portao": 2,
+  "cta": {
+   "t": "Para aprovar o plano",
+   "p": "Responda as confirmações no fim da página. Nada é criado na Adstart antes disso."
+  },
+  "rodape": "Adstart · plano versão 1 · nada é criado ou enviado antes da aprovação da Casa Verde."
+ },
+ "partida": {
+  "titulo": "Como a conta estava em 10/11",
+  "lead": "A base é saudável e recompra acima da média do setor, mas 2.900 clientes esfriaram sem receber nada e o carrinho abandonado não tem jornada.",
+  "stats": [
+   {
+    "v": "6.120",
+    "l": "clientes compraram em 24 meses (R$ 1,84 mi)"
+   },
+   {
+    "v": "31%",
+    "l": "da receita vem de recompra; ciclo de 71 dias"
+   },
+   {
+    "v": "2.900",
+    "l": "clientes Em risco ou Hibernando sem contato"
+   },
+   {
+    "v": "14",
+    "l": "best-sellers em ruptura hoje"
+   },
+   {
+    "v": "R$ 96 mil",
+    "l": "potencial da reativação de alto valor (premissa: 4% de conversão)"
+   },
+   {
+    "v": "22% · 1,9%",
+    "l": "abertura e clique das campanhas em 90 dias"
+   }
+  ],
+  "fonte": "Fontes: dossiê de 10/11 (pedidos, navegação e campanhas lidos pelo MCP). Melhor horário no histórico: 09–10h."
+ },
+ "estrategia_fluxo": {
+  "titulo": "Como o CRM vai funcionar",
+  "lead": "Dois motores: as automações cuidam de quem está em movimento (carrinho, 1ª compra, esfriando); o calendário fala com todo mundo nas datas que a loja já vende.",
+  "fluxos": [
+   {
+    "titulo": "Do segmento à mensagem",
+    "nos": [
+     {
+      "tipo": "segmento",
+      "t": "Novo",
+      "s": "1.100 · 1 compra"
+     },
+     {
+      "tipo": "canal",
+      "t": "2ª compra",
+      "s": "email D+7 e D+21"
+     },
+     {
+      "tipo": "decisao",
+      "t": "Comprou de novo?",
+      "sim": [
+       {
+        "tipo": "tag",
+        "t": "vira Fiel",
+        "s": "entra na reposição"
+       }
+      ],
+      "nao": [
+       {
+        "tipo": "espera",
+        "t": "1,5 × ciclo"
+       },
+       {
+        "tipo": "canal",
+        "t": "Reativação",
+        "s": "email + WhatsApp"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "titulo": "O ciclo do período",
+    "nos": [
+     {
+      "tipo": "inicio",
+      "t": "Raio-x",
+      "s": "10/11"
+     },
+     {
+      "tipo": "canal",
+      "t": "Automações",
+      "s": "status, carrinho, 2ª compra"
+     },
+     {
+      "tipo": "canal",
+      "t": "Black Friday",
+      "s": "17 a 30/11"
+     },
+     {
+      "tipo": "canal",
+      "t": "Natal",
+      "s": "1 a 22/12"
+     },
+     {
+      "tipo": "fim",
+      "t": "Review",
+      "s": "05/01"
+     }
+    ]
+   }
+  ]
+ },
+ "feito": {
+  "titulo": "O que já mudou na conta",
+  "itens": [
+   {
+    "t": "<b>Kit de marca</b> montado pelo site: logo, verde #2E7D32, fonte Nunito.",
+    "status": "ok"
+   },
+   {
+    "t": "<b>Audiências medidas</b> na Adstart: Campeão 410, Fiel 1.260, Novo 1.100, Em risco 1.900, Hibernando 1.000. Nenhuma criada ainda.",
+    "status": "ok"
+   },
+   {
+    "t": "<b>Status de pedido</b>: a plataforma já manda o email de aprovado e enviado; a Adstart entra com o WhatsApp.",
+    "status": "ok"
+   },
+   {
+    "t": "<b>Cupom BF30</b> precisa existir na loja antes do dia 24.",
+    "status": "pendente"
+   },
+   {
+    "t": "<b>Teste de entrega</b> na caixa de entrada antes do primeiro envio.",
+    "status": "pendente"
+   }
+  ]
+ },
+ "combinado": {
+  "etiqueta": "Portão 2 · 15/11",
+  "titulo": "O que combinamos",
+  "decisoes": [
+   {
+    "t": "Campeão nunca recebe cupom",
+    "p": "Acesso antecipado e brinde; o desconto é para quem esfriou."
+   },
+   {
+    "t": "Sem cupom no carrinho",
+    "p": "E1 e E2 só lembram. O E3 oferece frete, nunca porcentagem."
+   },
+   {
+    "t": "WhatsApp só com opt-in do checkout",
+    "p": "Carrinho E2 e reativação de alto valor. Uma promocional por semana, no máximo."
+   },
+   {
+    "t": "Black Friday o mês todo, Natal até 18/12",
+    "p": "Cutoff de entrega em 18/12; depois disso só vale-presente."
+   },
+   {
+    "t": "No máximo 3 toques por semana",
+    "p": "Contando automações. Quem comprou nos últimos 7 dias sai dos envios de venda."
+   },
+   {
+    "t": "Margem mínima 22%",
+    "p": "Teto de 30% só em Casa e Jardim, confirmado em 15/11."
+   }
+  ]
+ },
+ "publicos": {
+  "lead": "Só recebe quem tem email válido e não descadastrou; WhatsApp só quem deu opt-in. Os nomes são os do raio-x.",
+  "colunas": [
+   "Público",
+   "Regra",
+   "Compradores",
+   "Recebem"
+  ],
+  "linhas": [
+   [
+    "Campeão",
+    "3+ pedidos e gasto no top 20%, comprou há menos de 107 dias",
+    "410",
+    "392"
+   ],
+   [
+    "Fiel",
+    "2+ pedidos, no ciclo",
+    "1.260",
+    "1.180"
+   ],
+   [
+    "Novo",
+    "1 pedido, até 107 dias",
+    "1.100",
+    "1.040"
+   ],
+   [
+    "Em risco",
+    "entre 107 e 213 dias sem comprar",
+    "1.900",
+    "1.610"
+   ],
+   [
+    "Hibernando",
+    "mais de 213 dias",
+    "1.000",
+    "720"
+   ]
+  ],
+  "nota": "Fontes: preview das audiências em 15/11; ciclo de 71 dias (1,5 × = 107; 3 × = 213)."
+ },
+ "matriz": {
+  "lead": "Nem todo tema serve para todo público. Cada pessoa recebe uma versão por tema.",
+  "colunas": [
+   "Tema",
+   "Campeão",
+   "Fiel",
+   "Novo",
+   "Em risco",
+   "Hibernando"
+  ],
+  "linhas": [
+   [
+    "Acesso antecipado",
+    "✔",
+    "—",
+    "—",
+    "—",
+    "—"
+   ],
+   [
+    "Black Friday",
+    "✔ sem cupom",
+    "✔",
+    "✔",
+    "✔ BF30",
+    "✔ BF30"
+   ],
+   [
+    "Vasos + substrato (cross-sell)",
+    "✔",
+    "✔",
+    "✔ se comprou vaso",
+    "—",
+    "—"
+   ],
+   [
+    "Natal: presente",
+    "✔ brinde",
+    "✔",
+    "✔",
+    "✔",
+    "—"
+   ],
+   [
+    "Última chamada 18/12",
+    "—",
+    "✔",
+    "✔",
+    "✔",
+    "—"
+   ]
+  ],
+  "limite_semanal": {
+   "colunas": [
+    "Semana",
+    "Campeão",
+    "Fiel",
+    "Novo",
+    "Em risco"
+   ],
+   "linhas": [
+    [
+     "16–22/11",
+     "1",
+     "1",
+     "1",
+     "0"
+    ],
+    [
+     "23–29/11 · Black",
+     "2",
+     "2",
+     "2",
+     "2"
+    ],
+    [
+     "30/11–06/12",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "07–13/12",
+     "1",
+     "2",
+     "2",
+     "1"
+    ],
+    [
+     "14–20/12",
+     "1",
+     "1",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  "nota": "Nunca dois envios no mesmo dia para a mesma pessoa; automações transacionais fora da conta."
+ },
+ "temas": [
+  {
+   "cod": "bf",
+   "nome": "Black Friday",
+   "cor": "#111111"
+  },
+  {
+   "cod": "natal",
+   "nome": "Natal",
+   "cor": "#c0392b"
+  },
+  {
+   "cod": "cross",
+   "nome": "Cross-sell",
+   "cor": "#5b4fc4"
+  }
+ ],
+ "envios": [
+  {
+   "id": "E01",
+   "data": "17/11",
+   "dia": "ter",
+   "hora": "09:00",
+   "canal": "email",
+   "tema": "Black Friday",
+   "tema_cod": "bf",
+   "publico": "Campeão",
+   "tamanho": "392",
+   "status": "rascunho",
+   "ideia": "Acesso antecipado sem desconto: reconhecimento, não oferta.",
+   "assuntos": [
+    {
+     "t": "Você vê primeiro: a Black da Casa Verde",
+     "rec": true
+    },
+    {
+     "t": "24 horas antes de todo mundo"
+    }
+   ],
+   "pre": "A seleção abre para você hoje; para a base, só na terça.",
+   "botao": "Ver a seleção",
+   "link": "https://casaverde.com.br/black",
+   "oferta": "nenhuma (acesso antecipado)",
+   "vitrine": "4 heróis com estoque: vaso Terra 30, kit substrato, regador Cobre, suporte Aço",
+   "banner": {
+    "rotulo": "Acesso antecipado",
+    "titulo": "Você vê primeiro"
+   },
+   "corpo_html": "<p>Oi!</p><p>Antes de abrir a Black Friday para todo mundo, a seleção está aberta para você, que faz parte do grupo que mais cultiva com a gente.</p><p>Sem código, sem pressa: é só escolher.</p>",
+   "pendencia": "publicar o email na interface"
+  },
+  {
+   "id": "E02",
+   "data": "24/11",
+   "dia": "ter",
+   "hora": "09:00",
+   "canal": "email",
+   "tema": "Black Friday",
+   "tema_cod": "bf",
+   "publico": "Fiel e Novo",
+   "tamanho": "2.220",
+   "status": "rascunho",
+   "ideia": "Abertura: até 30% em Casa e Jardim, sem cupom.",
+   "assuntos": [
+    {
+     "t": "Abriu: até 30% em Casa e Jardim",
+     "rec": true
+    }
+   ],
+   "pre": "Até 30/11 ou enquanto durar o estoque.",
+   "botao": "Ver as ofertas",
+   "link": "https://casaverde.com.br/black",
+   "oferta": "até 30% em Casa e Jardim",
+   "vitrine": "Products: 4 heróis",
+   "banner": {
+    "rotulo": "Black Friday",
+    "titulo": "Até 30% em Casa e Jardim"
+   },
+   "corpo_html": "<p>Oi!</p><p>A Black Friday da Casa Verde abriu. Até 30% nas linhas de Casa e Jardim, sem cupom e sem pegadinha.</p>"
+  },
+  {
+   "id": "E03",
+   "data": "24/11",
+   "dia": "ter",
+   "hora": "10:00",
+   "canal": "email",
+   "tema": "Black Friday",
+   "tema_cod": "bf",
+   "publico": "Em risco e Hibernando",
+   "tamanho": "2.330",
+   "status": "rascunho",
+   "ideia": "Reativação com cupom BF30 e prazo.",
+   "assuntos": [
+    {
+     "t": "Sentimos sua falta: BF30 até 30/11",
+     "rec": true
+    },
+    {
+     "t": "Seu cupom de volta: 30% até dia 30"
+    }
+   ],
+   "pre": "Cupom BF30, mínimo R$ 150, até 30/11.",
+   "botao": "Usar o BF30",
+   "link": "https://casaverde.com.br/black",
+   "oferta": "cupom BF30 (30%, mínimo R$ 150, até 30/11)",
+   "banner": {
+    "rotulo": "Black Friday",
+    "titulo": "Seu cupom de volta"
+   },
+   "corpo_html": "<p>Oi!</p><p>Faz um tempo que você não passa por aqui. Na Black Friday, o BF30 vale para você: 30% em tudo, até dia 30.</p>",
+   "pendencia": "criar o cupom BF30 na loja"
+  },
+  {
+   "id": "E04",
+   "data": "26/11",
+   "dia": "qui",
+   "hora": "10:00",
+   "canal": "whatsapp",
+   "tema": "Black Friday",
+   "tema_cod": "bf",
+   "publico": "Em risco de alto valor com opt-in",
+   "tamanho": "310",
+   "status": "pendente",
+   "ideia": "Lembrete pessoal, em horário comercial.",
+   "corpo": "Oi, {{1}}! Aqui é a Ana, da Casa Verde. Seu cupom BF30 vale até dia 30. Quer que eu separe algo para você? Responda SAIR para não receber mais.",
+   "oferta": "BF30",
+   "pendencia": "aprovação do template pela Meta"
+  },
+  {
+   "id": "E05",
+   "data": "30/11",
+   "dia": "seg",
+   "hora": "09:00",
+   "canal": "email",
+   "tema": "Black Friday",
+   "tema_cod": "bf",
+   "publico": "Fiel, Novo, Em risco",
+   "tamanho": "3.830",
+   "status": "rascunho",
+   "ideia": "Última chamada: acaba hoje.",
+   "assuntos": [
+    {
+     "t": "Acaba hoje: até 30% e o BF30",
+     "rec": true
+    }
+   ],
+   "pre": "Até 23h59.",
+   "botao": "Aproveitar hoje",
+   "link": "https://casaverde.com.br/black",
+   "oferta": "até 30% / BF30",
+   "banner": {
+    "rotulo": "Última chamada",
+    "titulo": "Acaba hoje"
+   },
+   "corpo_html": "<p>Último dia da Black Friday. Depois das 23h59, os preços voltam.</p>"
+  },
+  {
+   "id": "E06",
+   "data": "03/12",
+   "dia": "qui",
+   "hora": "09:00",
+   "canal": "email",
+   "tema": "Cross-sell",
+   "tema_cod": "cross",
+   "publico": "Quem comprou vaso em novembro",
+   "tamanho": "640",
+   "status": "rascunho",
+   "ideia": "Substrato e suporte combinam com o vaso que a pessoa levou.",
+   "assuntos": [
+    {
+     "t": "O que combina com o seu vaso novo",
+     "rec": true
+    }
+   ],
+   "pre": "Substrato e suporte, sem desconto.",
+   "botao": "Completar",
+   "link": "https://casaverde.com.br/substratos",
+   "oferta": "nenhuma",
+   "banner": {
+    "rotulo": "Para o seu vaso",
+    "titulo": "O que combina"
+   },
+   "corpo_html": "<p>O vaso que você levou pede um substrato leve e um suporte que não marca o piso.</p>"
+  },
+  {
+   "id": "E07",
+   "data": "08/12",
+   "dia": "ter",
+   "hora": "09:00",
+   "canal": "email",
+   "tema": "Natal",
+   "tema_cod": "natal",
+   "publico": "Campeão, Fiel, Novo, Em risco",
+   "tamanho": "4.220",
+   "status": "rascunho",
+   "ideia": "Seleção de presentes por faixa de preço; Campeão com brinde.",
+   "assuntos": [
+    {
+     "t": "Presentes que crescem com quem ganha",
+     "rec": true
+    }
+   ],
+   "pre": "Seleção de Natal até 18/12, entrega garantida.",
+   "botao": "Ver presentes",
+   "link": "https://casaverde.com.br/natal",
+   "oferta": "Campeão: brinde; demais: nenhuma",
+   "banner": {
+    "rotulo": "Natal",
+    "titulo": "Presentes que crescem"
+   },
+   "corpo_html": "<p>Plantas, vasos e kits para presentear sem errar, com entrega garantida até 18/12.</p>"
+  },
+  {
+   "id": "E08",
+   "data": "16/12",
+   "dia": "qua",
+   "hora": "09:00",
+   "canal": "email",
+   "tema": "Natal",
+   "tema_cod": "natal",
+   "publico": "Fiel, Novo, Em risco",
+   "tamanho": "3.830",
+   "status": "rascunho",
+   "ideia": "Última chamada com o prazo de entrega.",
+   "assuntos": [
+    {
+     "t": "Até dia 18 chega antes do Natal",
+     "rec": true
+    }
+   ],
+   "pre": "Depois de 18/12, vale-presente.",
+   "botao": "Garantir a entrega",
+   "link": "https://casaverde.com.br/natal",
+   "oferta": "nenhuma",
+   "banner": {
+    "rotulo": "Natal",
+    "titulo": "Até dia 18"
+   },
+   "corpo_html": "<p>Pedidos até 18/12 chegam antes do Natal. Depois, o vale-presente resolve.</p>"
+  },
+  {
+   "id": "E09",
+   "data": "22/12",
+   "dia": "ter",
+   "hora": "10:00",
+   "canal": "email",
+   "tema": "Natal",
+   "tema_cod": "natal",
+   "publico": "Toda a base com email",
+   "tamanho": "4.940",
+   "status": "rascunho",
+   "ideia": "Vale-presente digital para quem deixou para a última hora.",
+   "assuntos": [
+    {
+     "t": "Chega na hora: vale-presente digital",
+     "rec": true
+    }
+   ],
+   "pre": "Enviado por email em minutos.",
+   "botao": "Enviar um vale",
+   "link": "https://casaverde.com.br/vale",
+   "oferta": "nenhuma",
+   "banner": {
+    "rotulo": "Natal",
+    "titulo": "Chega na hora"
+   },
+   "corpo_html": "<p>Para quem deixou para a última hora: o vale-presente da Casa Verde chega por email em minutos.</p>"
+  }
+ ],
+ "automacoes": {
+  "lead": "Entram em rascunho na primeira rodada e só ligam com o seu ok. Status de pedido e carrinho são a base; a 2ª compra vem na sequência.",
+  "itens": [
+   {
+    "titulo": "Status de pedido (WhatsApp)",
+    "status": "rascunho",
+    "lead": "A plataforma já manda o email; a Adstart avisa no WhatsApp quem deu opt-in.",
+    "nos": [
+     {
+      "tipo": "inicio",
+      "t": "Pedido muda de status",
+      "s": "audiência por status, 2 dias"
+     },
+     {
+      "tipo": "decisao",
+      "t": "Tem opt-in?",
+      "nao": [
+       {
+        "tipo": "fim",
+        "t": "só o email da plataforma"
+       }
+      ]
+     },
+     {
+      "tipo": "decisao",
+      "t": "Horário comercial?",
+      "nao": [
+       {
+        "tipo": "espera",
+        "t": "até 9h"
+       }
+      ]
+     },
+     {
+      "tipo": "canal",
+      "t": "WhatsApp",
+      "s": "aprovado · despachado · entregue · cancelado"
+     }
+    ],
+    "nota": "Latência da audiência a medir com um pedido de teste."
+   },
+   {
+    "titulo": "Carrinho abandonado",
+    "status": "rascunho",
+    "lead": "Email em 1 h, WhatsApp em 24 h, email em 72 h. Sem cupom.",
+    "nos": [
+     {
+      "tipo": "inicio",
+      "t": "Carrinho aberto",
+      "s": "gatilho cart"
+     },
+     {
+      "tipo": "espera",
+      "t": "1 h"
+     },
+     {
+      "tipo": "decisao",
+      "t": "Ainda aberto?",
+      "nao": [
+       {
+        "tipo": "fim",
+        "t": "comprou: sai"
+       }
+      ]
+     },
+     {
+      "tipo": "canal",
+      "t": "Email E1",
+      "s": "lembrete, sem cupom"
+     },
+     {
+      "tipo": "espera",
+      "t": "24 h"
+     },
+     {
+      "tipo": "decisao",
+      "t": "Ainda aberto?",
+      "nao": [
+       {
+        "tipo": "fim",
+        "t": "comprou: sai"
+       }
+      ]
+     },
+     {
+      "tipo": "canal",
+      "t": "WhatsApp E2",
+      "s": "só opt-in, horário comercial"
+     },
+     {
+      "tipo": "espera",
+      "t": "72 h"
+     },
+     {
+      "tipo": "canal",
+      "t": "Email E3",
+      "s": "frete grátis"
+     },
+     {
+      "tipo": "tag",
+      "t": "não converteu"
+     }
+    ],
+    "nota": "Cooldown e entrada na interface antes de ativar."
+   },
+   {
+    "titulo": "2ª compra",
+    "status": "bloqueada",
+    "lead": "Entra em janeiro, depois do review: precisa dos produtos de recompra marcados.",
+    "nos": [
+     {
+      "tipo": "segmento",
+      "t": "Novo",
+      "s": "1 pedido"
+     },
+     {
+      "tipo": "espera",
+      "t": "D+7"
+     },
+     {
+      "tipo": "canal",
+      "t": "Como cuidar",
+      "s": "email, sem oferta"
+     },
+     {
+      "tipo": "espera",
+      "t": "D+21"
+     },
+     {
+      "tipo": "decisao",
+      "t": "Comprou?",
+      "sim": [
+       {
+        "tipo": "tag",
+        "t": "Fiel"
+       }
+      ],
+      "nao": [
+       {
+        "tipo": "canal",
+        "t": "Complemento",
+        "s": "email, frete"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "extras": [
+  {
+   "titulo": "Política de oferta",
+   "nav": "Ofertas",
+   "etiqueta": "Regras",
+   "lead": "Tetos por público, como ficou depois da margem informada.",
+   "md": "ofertas-casa-verde.md"
+  }
+ ],
+ "confirmacoes": {
+  "etiqueta": "Portão 2",
+  "titulo": "O que precisa da sua resposta",
+  "lead": "Com estas respostas, as audiências e as peças começam a ser criadas, sempre como rascunho.",
+  "itens": [
+   {
+    "q": "Margem mínima depois do desconto: 22%?",
+    "r": "Sim, 22%; 30% só em Casa e Jardim.",
+    "quando": "15/11"
+   },
+   {
+    "q": "Cupom BF30: 30%, mínimo R$ 150, até 30/11, sem kits?",
+    "r": "Confirmado; o cupom será criado na loja até 20/11.",
+    "quando": "15/11"
+   },
+   {
+    "q": "WhatsApp só para quem deu opt-in no checkout desde março?"
+   },
+   {
+    "q": "Quem assina os emails: 'Equipe Casa Verde' ou 'Ana, da Casa Verde'?"
+   }
+  ]
+ },
+ "depois": {
+  "etiqueta": "Depois do Natal",
+  "titulo": "Fica para a próxima rodada",
+  "itens": [
+   {
+    "t": "<b>Reposição</b> para Fiéis, quando os produtos de recompra estiverem marcados no catálogo.",
+    "status": "depois"
+   },
+   {
+    "t": "<b>Navegação abandonada</b>: depende do evento de produto visto no SDK.",
+    "status": "depois"
+   },
+   {
+    "t": "<b>Dados do nicho</b>: perguntar o cômodo e a fase do projeto no pós-compra (CDP).",
+    "status": "depois"
+   }
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "skill_name": "adstart-onsite",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Monta um popup de captura de email pra loja Onda Marinha na Adstart com o cupom PRIMEIRA10 (10% na primeira compra, vale até 30/11, não cumulativo). Cor da marca é #0b5fa5. Quero que apareça depois de uns segundos em todas as páginas e só uma vez por semana. Pode criar já, mas não publica.",
+      "expected_output": "Lê list_onsite_popups antes (evita duplicata), consulta o catálogo (resumo + elementos usados), cria um popup em draft com text/email/checkbox de consentimento/link de privacidade/button no step form e couponText PRIMEIRA10 só no step success, triggerConfig delay com frequencyCap 1/168h, locationMode all, scheduleEndAt 2026-12-01T02:59:59.999Z (fim de 30/11 em Brasília), valida com get_onsite_popup e compara o eco, não chama publish_onsite_popup, relata id/status/elementos/pendências e anota o id no brief",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "a gente tá perdendo muita gente no carrinho. dá pra fazer aquele popup de quando a pessoa vai fechar a aba oferecendo frete grátis acima de 199? só no carrinho, não quero isso no checkout de jeito nenhum. e no celular não pode atrapalhar o botão de comprar",
+      "expected_output": "Escolhe o recipe exit_intent com trigger exit e frequencyCap >= 12h, locationMode specific com a página do carrinho (confirmando o formato aceito pelo eco de get_onsite_popup), nunca inclui checkout, deviceTarget desktop (exit intent não existe em touch) ou mobile em posição top, usa o valor de frete informado (199) sem inventar prazo, pergunta a URL do carrinho e da página de entrega se faltar, cria como rascunho só se o usuário confirmar e explica por que não oferece cupom automático no exit",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "O popup 'Novo produto da semana' que já existe na conta Adstart precisa trocar o cupom da tela de sucesso pra SEMANA15 e ficar no ar só de 20/10 a 26/10. Depois publica.",
+      "expected_output": "Usa list_onsite_popups para achar o popup pelo nome (não cria outro), lê o draftConfig atual com get_onsite_popup, faz update_onsite_popup trocando só o content do couponText e a agenda (2026-10-20T03:00:00.000Z a 2026-10-27T02:59:59.999Z), confere o eco, e como o pedido de publicar é explícito chama publish_onsite_popup seguido de get_onsite_popup confirmando status published, publishedVersion incrementada e publishedAt; relata o que mudou e lembra que a IA de atendimento precisa conhecer o cupom SEMANA15",
+      "files": []
+    }
+  ]
+}

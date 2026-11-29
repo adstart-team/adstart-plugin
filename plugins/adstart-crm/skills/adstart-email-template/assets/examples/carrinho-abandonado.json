@@ -1,0 +1,287 @@
+{
+  "root": {
+    "type": "EmailLayout",
+    "data": {
+      "childrenIds": [
+        "logo",
+        "benefits",
+        "title",
+        "intro",
+        "cart-items",
+        "cta",
+        "objections",
+        "footer-divider",
+        "footer-social",
+        "footer-menu",
+        "footer-text",
+        "footer-why"
+      ]
+    }
+  },
+  "logo": {
+    "type": "Image",
+    "data": {
+      "props": {
+        "url": "https://cdn.casaverde.com.br/logo.png",
+        "alt": "Casa Verde",
+        "linkUrl": "https://casaverde.com.br",
+        "width": 140
+      },
+      "style": {
+        "textAlign": "center",
+        "padding": {
+          "top": 28,
+          "right": 24,
+          "bottom": 8,
+          "left": 24
+        }
+      }
+    }
+  },
+  "title": {
+    "type": "Heading",
+    "data": {
+      "props": {
+        "text": "Seu carrinho ainda está aqui",
+        "level": "h1"
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 30,
+        "fontWeight": 800,
+        "color": "#1F2937",
+        "padding": {
+          "top": 24,
+          "right": 24,
+          "bottom": 8,
+          "left": 24
+        }
+      }
+    }
+  },
+  "intro": {
+    "type": "Text",
+    "data": {
+      "props": {
+        "text": "Oi! Separamos tudo o que você escolheu. {{first_name}}, falta só confirmar e a gente cuida do resto."
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 16,
+        "lineHeight": 24,
+        "color": "#374151",
+        "padding": {
+          "top": 8,
+          "right": 32,
+          "bottom": 16,
+          "left": 32
+        }
+      }
+    }
+  },
+  "cart-items": {
+    "type": "SmartProducts",
+    "data": {
+      "props": {
+        "model": "abandonedCart",
+        "fallbackModel": "topSelling",
+        "placement": "cart-items",
+        "limit": 3,
+        "layout": "three-columns",
+        "template": {
+          "buttonLabel": "Ver produto"
+        }
+      },
+      "style": {
+        "padding": {
+          "top": 8,
+          "right": 24,
+          "bottom": 8,
+          "left": 24
+        }
+      }
+    }
+  },
+  "cta": {
+    "type": "Button",
+    "data": {
+      "props": {
+        "text": "Finalizar compra",
+        "url": "https://casaverde.com.br/carrinho",
+        "buttonBackgroundColor": "#0F766E",
+        "buttonTextColor": "#FFFFFF",
+        "buttonStyle": "pill",
+        "size": "large",
+        "fullWidth": true
+      },
+      "style": {
+        "textAlign": "center",
+        "padding": {
+          "top": 16,
+          "right": 24,
+          "bottom": 24,
+          "left": 24
+        }
+      }
+    }
+  },
+  "objections": {
+    "type": "Text",
+    "data": {
+      "props": {
+        "text": "Frete grátis acima de R$ 199, troca em até 30 dias e pagamento em até 6x sem juros. Dúvidas? <a href=\"https://wa.me/5511999999999\" style=\"color:#0F766E\">Fale com a gente no WhatsApp</a>.",
+        "isHtml": true
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 13,
+        "lineHeight": 20,
+        "color": "#6B7280",
+        "padding": {
+          "top": 0,
+          "right": 32,
+          "bottom": 32,
+          "left": 32
+        }
+      }
+    }
+  },
+  "footer-divider": {
+    "type": "Divider",
+    "data": {
+      "props": {
+        "lineColor": "#E5E7EB",
+        "lineHeight": 1
+      },
+      "style": {
+        "padding": {
+          "top": 8,
+          "right": 24,
+          "bottom": 8,
+          "left": 24
+        }
+      }
+    }
+  },
+  "footer-social": {
+    "type": "Social",
+    "data": {
+      "props": {
+        "theme": "custom-circle",
+        "iconSize": 30,
+        "iconSpacing": 12,
+        "items": [
+          {
+            "network": "instagram",
+            "url": "https://instagram.com/casaverde",
+            "color": "#0F766E"
+          },
+          {
+            "network": "whatsapp",
+            "url": "https://wa.me/5511999999999",
+            "color": "#0F766E"
+          }
+        ]
+      },
+      "style": {
+        "textAlign": "center",
+        "padding": {
+          "top": 16,
+          "right": 24,
+          "bottom": 8,
+          "left": 24
+        }
+      }
+    }
+  },
+  "footer-menu": {
+    "type": "Menu",
+    "data": {
+      "props": {
+        "items": [
+          {
+            "label": "Minha conta",
+            "url": "https://casaverde.com.br/conta"
+          },
+          {
+            "label": "Trocas e devoluções",
+            "url": "https://casaverde.com.br/trocas"
+          },
+          {
+            "label": "Ajuda",
+            "url": "https://casaverde.com.br/ajuda"
+          }
+        ]
+      },
+      "style": {
+        "textAlign": "center",
+        "padding": {
+          "top": 4,
+          "right": 24,
+          "bottom": 4,
+          "left": 24
+        }
+      }
+    }
+  },
+  "footer-text": {
+    "type": "Text",
+    "data": {
+      "props": {
+        "text": "Casa Verde · Rua das Palmeiras, 120, São Paulo, SP · Atendimento de seg. a sex., 9h às 18h"
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 12,
+        "lineHeight": 18,
+        "color": "#6B7280",
+        "padding": {
+          "top": 8,
+          "right": 24,
+          "bottom": 4,
+          "left": 24
+        }
+      }
+    }
+  },
+  "benefits": {
+    "type": "Text",
+    "data": {
+      "props": {
+        "text": "Frete grátis acima de R$ 199 · Troca em 30 dias · Até 6x sem juros"
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 12,
+        "lineHeight": 18,
+        "color": "#6B7280",
+        "padding": {
+          "top": 0,
+          "right": 24,
+          "bottom": 8,
+          "left": 24
+        }
+      }
+    }
+  },
+  "footer-why": {
+    "type": "Text",
+    "data": {
+      "props": {
+        "text": "Você recebe este email porque comprou ou se cadastrou na Casa Verde."
+      },
+      "style": {
+        "textAlign": "center",
+        "fontSize": 12,
+        "lineHeight": 18,
+        "color": "#6B7280",
+        "padding": {
+          "top": 0,
+          "right": 24,
+          "bottom": 24,
+          "left": 24
+        }
+      }
+    }
+  }
+}

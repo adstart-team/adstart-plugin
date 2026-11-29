@@ -1,0 +1,23 @@
+{
+  "skill_name": "adstart-audience-explorer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Já tenho o dossiê da loja (dossie-casa-verde.md, ciclo de recompra deu 52 dias). Antes de criar qualquer audiência quero saber o tamanho real na Adstart de: novos pra jornada de 2ª compra, em risco, em risco de alto valor, hibernando, carrinho abandonado e VIP. Me dá os filtros prontos pra eu passar pro builder, e compara com o RFM nativo da plataforma.",
+      "expected_output": "audiencias-casa-verde.md com cabeçalho (C = 52, janelas 78/156 dias, total da base na plataforma, tabela das 10 categorias RFM nativas com a divergência por segmento) e a tabela de candidatas com total do preview, filtros em JSON válidos, supressões e próxima skill; previews feitos numa única chamada de execute; nenhum create_audience executado; limitações registradas (evento de carrinho sem janela, supressões de bounce/descadastro fora do catálogo)",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "quantos clientes a gente tem que compraram a ração premium e nunca levaram o petisco? e quantos aniversariantes esse mês? é pra decidir se vale fazer campanha",
+      "expected_output": "a skill lê o catálogo, monta cross-sell com purchaseProductName (contains ração premium, notContains petisco) ou pelos ids da plataforma, confere o total com e sem o notContains para explicar a semântica, mede birthdayMonth com hasEcommerceOrder, devolve os totais com a recomendação (abaixo de 50 clientes não paga campanha dedicada) e os filtros em JSON; sem criar nada",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Não rodei o dossiê ainda, mas o time quer uma ideia de quais audiências de CRM dá pra montar na Adstart da loja e de que tamanho cada uma fica. Pode usar janelas padrão.",
+      "expected_output": "a skill segue com C = 60 dias declarado como premissa, lista as audiências existentes e tags, dimensiona o conjunto padrão (boas-vindas, 2ª compra, reposição, em risco, hibernando, sunset, carrinho, navegou, VIP, aniversário) e o RFM nativo, entrega audiencias-<slug>.md com totais e filtros, aponta que o dossiê (adstart-business-360) refina as janelas e que o builder cria; se a conta for de teste, sem pedidos, diz que a tabela é relatório de prontidão",
+      "files": []
+    }
+  ]
+}

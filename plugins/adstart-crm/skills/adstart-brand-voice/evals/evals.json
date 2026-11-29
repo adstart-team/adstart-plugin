@@ -1,0 +1,23 @@
+{
+  "skill_name": "adstart-brand-voice",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Antes de montar os emails e os WhatsApps da Casa Verde quero um guia de voz da marca. O site é casaverde.com.br, a gente já tem uns templates publicados na Adstart e tem a voz do cliente na pasta (voz-do-cliente-casa-verde.md). Não temos manual de marca escrito. A pessoa que assina o WhatsApp é a Ana, ela existe mesmo.",
+      "expected_output": "a skill lê o site via WebFetch (sobre, home, 2 produtos, FAQ, trocas, rodapé), chama list_email_templates e list_whatsapp_templates projetados (só published/approved, texto cortado), separa templates da loja de modelos da plataforma e conta os excluídos, lê as partes b e c de voz-do-cliente-casa-verde.md para vocabulário do cliente e promessas, e escreve voz-casa-verde.md no formato de shared/brand-voice.md: a loja em uma frase, 3 traços com 'não é' e 'no texto, vira', eixos 1 a 5 com fonte, como fala de preço/erro/urgência/elogio, vocabulário da marca e do cliente, 6 frases certas e erradas com porquê, regras de emoji/exclamação/tratamento com gênero, assinatura por canal (Ana no WhatsApp e na IA, registrada como confirmada pelo usuário), voz por canal com 6 exemplos de 1 linha que soam como a mesma loja, seção 10 de fontes com tudo que foi inferido marcado; acrescenta uma linha na seção Voz do kit de marca se ele existir; mostra 8 a 12 linhas no chat com as perguntas abertas; nenhuma action executada, nenhum template criado",
+      "files": ["voz-do-cliente-casa-verde.md"]
+    },
+    {
+      "id": 2,
+      "prompt": "os emails que a Adstart tá gerando pra minha loja de suplementos parecem de IA, todo mundo fala igual. o site é só catálogo, não tem texto nenhum de 'sobre'. quero que você defina como a marca fala e já cria um email de carrinho nesse tom",
+      "expected_output": "a skill lê o site, constata que não há texto próprio (só descrições de fornecedor e rótulos de plataforma) e registra isso; verifica templates publicados e aprovados (se nenhum for da loja, diz); pergunta uma vez ao usuário tratamento, assinatura e o que a marca nunca diz, sem travar; preenche o guia com o padrão da categoria 'suplementos e saúde' (direta, cuidadosa, sóbria; sem promessa de efeito, também por causa da Meta) inteiro marcado como inferido pela categoria, com a frase de aviso no topo e a lista do que confirmar; explica em uma linha por que as peças pareciam iguais (voz inferida por cada skill a partir de 4 linhas do kit); não cria o email: diz que a peça é da adstart-email-template, que vai ler voz-<slug>.md, e pede confirmação do guia antes; nenhuma action executada",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Dá uma olhada na voz da Botânica Viva (cosméticos naturais). O site usa 'você' e é bem calmo, mas os emails que a agência anterior publicou na Adstart estão cheios de emoji, exclamação e 'tu'. O que a gente segue? Monta o guia.",
+      "expected_output": "a skill lê site e templates publicados, confirma a divergência com evidência (páginas do site com 'você' e sem emoji; n emails da loja com 'tu', emoji e exclamação, separados dos modelos da plataforma), aplica a ordem de autoridade (site vence templates) e escreve o guia com 'você', sem emoji e energia baixa, registrando o conflito na seção 10 com as duas evidências e a decisão; coloca a pergunta no bloco de abertas do chat ('seguir o site ou os emails?') sem escolher em silêncio; a tabela de frases certas e erradas usa os próprios emails antigos como 'assim não' com o porquê (viola proximidade 3 e energia 2 do site); nenhuma action executada, nenhum template alterado",
+      "files": []
+    }
+  ]
+}
