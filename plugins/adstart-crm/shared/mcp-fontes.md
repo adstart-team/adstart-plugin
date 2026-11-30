@@ -118,7 +118,7 @@ for (const [k, requestId] of Object.entries(ids)) { const r = await tools.call_t
 return out;
 ```
 
-Baixe com `scripts/download_exports.py` (skill business-360) ou `curl -sS -o <arquivo> "<url>"` dentro dos 10 minutos.
+Baixe cada `downloadUrl` para um arquivo na pasta de trabalho dentro dos 10 minutos (`scripts/download_exports.py` da skill business-360 faz isso para todas de uma vez).
 
 ## Padrão para listas grandes
 

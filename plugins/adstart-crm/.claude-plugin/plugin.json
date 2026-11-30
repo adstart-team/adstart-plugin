@@ -8,6 +8,7 @@
   },
   "homepage": "https://adstart.com.br",
   "repository": "https://github.com/adstart-team/adstart-plugin",
+  "privacyPolicyUrl": "https://adstart.com.br/privacy-policy",
   "license": "MIT",
   "keywords": [
     "adstart",
@@ -19,5 +20,6 @@
     "campanhas",
     "mcp"
   ],
-  "displayName": "Adstart CRM"
+  "displayName": "Adstart CRM",
+  "icon": ".claude-plugin/icon.png"
 }

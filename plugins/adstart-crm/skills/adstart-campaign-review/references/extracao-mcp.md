@@ -61,10 +61,7 @@ return out;
 
 Repita até nenhum `queued`/`processing`. Depois, em até 10 minutos:
 
-```bash
-cd adstart-crm-workspace/<slug>/review-<periodo>
-for k in metrics_campaign metrics_day metrics_event_type events orders benchmark; do curl -sS -o "$k.csv" "<url de $k>"; done
-```
+Salve cada `downloadUrl` em `adstart-crm-workspace/<slug>/review-<periodo>/<nome>.csv`, com os nomes `metrics_campaign`, `metrics_day`, `metrics_event_type`, `events`, `orders` e `benchmark`, todos dentro dos 10 minutos.
 
 URL expirada: `check_resource` de novo no mesmo `requestId` devolve outra.
 
