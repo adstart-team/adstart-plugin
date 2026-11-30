@@ -12,7 +12,7 @@
       "name": "adstart-crm",
       "source": "./plugins/adstart-crm",
       "description": "22 skills para montar e operar, de ponta a ponta, o CRM de qualquer loja a que você tem acesso na Adstart, pelo MCP da Adstart: dossiê 360 e RFM, estratégia, calendário, audiências, peças de email, WhatsApp, SMS, push e onsite, jornadas multicanal e reviews de campanha, atendimento e performance.",
-      "version": "1.3.0"
+      "version": "1.3.1"
     }
   ]
 }
