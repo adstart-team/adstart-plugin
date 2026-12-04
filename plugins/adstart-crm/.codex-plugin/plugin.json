@@ -1,7 +1,7 @@
 {
   "name": "adstart-crm",
-  "version": "1.3.1",
-  "description": "22 skills para montar e operar, de ponta a ponta, o CRM de qualquer loja a que você tem acesso na Adstart, pelo MCP da Adstart: dossiê 360 e RFM, estratégia, calendário, audiências, peças de email, WhatsApp, SMS, push e onsite, jornadas multicanal e reviews de campanha, atendimento e performance.",
+  "version": "1.3.3",
+  "description": "Uma skill que trabalha como gestora sênior de CRM, atendimento e dados de qualquer loja a que você tem acesso na Adstart, pelo MCP da Adstart: contexto da loja, estratégia e calendário, audiências, peças de email, WhatsApp, SMS, push e onsite, automações em rascunho, atendimento e bases da IA, análises de vendas, RFM e campanhas, e carteira de várias lojas, com o plano em página HTML interativa.",
   "author": {
     "name": "Adstart",
     "url": "https://adstart.com.br"
@@ -20,10 +20,11 @@
     "mcp"
   ],
   "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Adstart CRM",
-    "shortDescription": "CRM de e-commerce de ponta a ponta pelo MCP da Adstart",
-    "longDescription": "O adstart-crm trabalha como um gestor sênior de CRM de e-commerce. Lê a operação da loja pelo MCP da Adstart (pedidos, clientes, catálogo, estoque, navegação, campanhas, atendimento), monta o dossiê com RFM e oportunidades ranqueadas, escreve a estratégia e o calendário, cria audiências, peças de email, WhatsApp, SMS, push e popups, monta as jornadas multicanal como rascunho e mede o resultado. Para em quatro portões de aprovação (diagnóstico, plano, peças, ativação) e nunca ativa nada sem pedido explícito. Serve para qualquer loja que o acesso de quem usa libera, uma ou várias: pergunta em quais a pessoa atua, guarda a escolha e trata cada loja em separado. Requer o MCP da Adstart conectado com o login de quem usa.",
+    "shortDescription": "CRM para e-commerce",
+    "longDescription": "O adstart-crm trabalha como uma gestora sênior de CRM, atendimento e dados de e-commerce, numa skill só. Lê a operação da loja pelo MCP da Adstart (pedidos, clientes, catálogo, estoque, navegação, campanhas, atendimento), monta o contexto da loja, faz o diagnóstico com RFM, escreve a estratégia e o calendário, prepara audiências e peças de email, WhatsApp, SMS, push e popups, monta as automações como rascunho, analisa atendimento e resultados e entrega o plano numa página HTML interativa com a prévia das peças. Para em quatro portões de aprovação (plano, oferta e regras, peças, criação na Adstart), só altera algo com pedido e confirmação e nunca ativa nem envia nada: colocar no ar fica com quem usa, na interface. Trabalha uma loja por vez e também atende carteiras de várias lojas. Requer o MCP da Adstart conectado com o login de quem usa.",
     "developerName": "Adstart",
     "category": "Productivity",
     "capabilities": [
@@ -31,9 +32,14 @@
       "Write"
     ],
     "websiteURL": "https://adstart.com.br",
+    "supportURL": "https://intercom.help/adstart-ajuda/pt-BR",
+    "privacyPolicyURL": "https://adstart.com.br/privacy-policy",
+    "termsOfServiceURL": "https://adstart.com.br/terms",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png",
     "defaultPrompt": [
       "Monta o CRM da minha loja na Adstart do zero.",
-      "Faz o dossiê 360 da minha loja e mostra as oportunidades de CRM.",
+      "Faz um diagnóstico da minha loja e mostra as oportunidades de CRM.",
       "Planeja as campanhas do próximo trimestre."
     ]
   }

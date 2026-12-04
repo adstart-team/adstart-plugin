@@ -1,24 +1,24 @@
 # Como instalar o adstart-crm
 
-O plugin traz as 22 skills, as referências de `shared/` e o MCP da Adstart. O mesmo plugin serve para o Claude e para o ChatGPT/Codex. Depois de instalar, escreva `monta meu CRM` e aprove o primeiro portão. Na primeira vez a skill lista as lojas que o seu acesso libera, pergunta em qual ou quais você atua e salva a resposta em `adstart-lojas.md`, na pasta de trabalho; para mudar, diga "troca para a loja X" ou "adiciona a loja Y".
+O plugin traz a skill `adstart` (com as referências, scripts e assets dela) e o MCP da Adstart. O mesmo plugin serve para o Claude e para o ChatGPT/Codex. Depois de instalar, diga "oi" ou "monta meu CRM". Na primeira conversa a skill identifica a loja pelas lojas que o seu acesso libera (`list_businesses`), monta o contexto da loja pelo site e pela Adstart e entrega o arquivo `contexto-da-loja.docx` para você salvar no projeto; nas conversas seguintes ela parte desse arquivo.
 
 ## 1. O MCP da Adstart
 
-As skills leem e criam coisas na Adstart pelo MCP, em `https://mcp.adstart.cloud/mcp`. O acesso é sempre por login OAuth com a sua conta da Adstart: cada pessoa entra com o próprio login e só enxerga as lojas que ele libera. Sem o MCP conectado as skills carregam, mas não têm de onde ler.
+A skill lê e cria coisas na Adstart pelo MCP, em `https://mcp.adstart.cloud/mcp`. O acesso é sempre por login OAuth com a sua conta da Adstart: cada pessoa entra com o próprio login e só enxerga as lojas que ele libera. Sem o MCP conectado a skill carrega, mas não tem de onde ler.
 
 **Claude Code.** O MCP já vem no plugin, em `.mcp.json`. Depois de instalar, rode `/mcp`, escolha `plugin:adstart-crm:adstart` e faça login no navegador. O login vale para as próximas sessões. Se você já tinha um MCP `adstart` adicionado à mão, remova com `claude mcp remove adstart` para não ficar com duas conexões.
 
-**Codex.** Adicione o MCP; o Codex detecta o OAuth e abre o login no navegador na hora:
+**Codex.** O plugin declara o servidor `adstart` em `mcp.json`. Depois de instalar, abra uma conversa nova e confira a conexão em `/mcp` no terminal ou nas configurações do app. Para uma conexão local configurada à mão, use o ID do cliente OAuth que a Adstart cadastrou para o Codex:
 
 ```bash
-codex mcp add adstart --url https://mcp.adstart.cloud/mcp
+codex mcp add adstart --url https://mcp.adstart.cloud/mcp --oauth-client-id "ID_DO_CLIENTE"
 ```
 
-Para refazer o login depois: `codex mcp login adstart`.
+O cliente precisa aceitar o callback que o Codex informar. Para refazer o login da conexão manual, rode `codex mcp login adstart`.
 
 **Claude e ChatGPT no navegador e no app.** O MCP entra como conector, nas configurações de conectores de cada um, com a mesma URL e o mesmo login.
 
-As skills citam as ferramentas pelo nome curto (`list_businesses`, `search`, `get_schema`, `execute`), então funcionam em qualquer uma dessas formas de conexão.
+A skill cita as ferramentas pelo nome curto (`list_businesses`, `search`, `get_schema`, `execute`), então funciona em qualquer uma dessas formas de conexão.
 
 ## 2. Claude
 
@@ -36,7 +36,7 @@ claude plugin install adstart-crm@adstart
 
 Para receber versões novas: `claude plugin marketplace update adstart`.
 
-As skills entram com o prefixo do plugin: `adstart-crm:adstart-crm`, `adstart-crm:adstart-business-360` e assim por diante. Para testar sem instalar, a partir de um clone do repositório:
+A skill entra com o prefixo do plugin: `adstart-crm:adstart`. Para testar sem instalar, a partir de um clone do repositório:
 
 ```bash
 git clone https://github.com/adstart-team/adstart-plugin.git
@@ -66,16 +66,18 @@ No app do ChatGPT para computador, reinicie o app, abra Plugins, escolha a fonte
 
 Para liberar o plugin para o workspace inteiro (só quem é admin do workspace): no ChatGPT, abra Plugins, entre em Personal, abra o menu de três pontos do plugin, escolha Publish e marque os papéis que terão acesso.
 
+Para enviar uma versão ao [diretório público da OpenAI](https://platform.openai.com/plugins), inclua `mcp.openai.json` no ZIP com o nome `mcp.json` na raiz do pacote. Esse manifesto declara o cliente OAuth hospedado pela OpenAI. O marketplace local lê o `mcp.json` do repositório.
+
 ## 4. Em outros agentes
 
-Qualquer agente que leia skills no formato Agent Skills (uma pasta com `SKILL.md`) usa o plugin: copie `plugins/adstart-crm/skills/` e `plugins/adstart-crm/shared/` mantendo as duas pastas lado a lado, porque cada skill lê `../../shared/`.
+Qualquer agente que leia skills no formato Agent Skills (uma pasta com `SKILL.md`) usa o plugin: copie a pasta `plugins/adstart-crm/skills/adstart/` inteira. Ela é autocontida, não depende de nenhuma outra pasta do plugin.
 
 ## Pré-requisitos
 
 - MCP da Adstart conectado com o seu login.
-- Python 3 para os scripts (`analyze_store.py`, `analyze_performance.py`, `analyze_tickets.py`, `validate_document.py`). Em ambientes sem execução de código, as skills que calculam localmente (dossiê, performance, atendimento) ficam limitadas ao que o MCP agrega.
-- Acesso web para montar o kit de marca e o guia de voz a partir do site da loja.
+- Python 3 para os scripts (`contexto_docx.py`, `montar_plano.py`, `validate_document.py`), só com a biblioteca padrão. Em ambientes sem execução de código, a skill entrega o conteúdo na conversa e as análises ficam limitadas ao que o MCP agrega.
+- Acesso web para montar o contexto e a voz da loja a partir do site.
 
-## Regras que valem para todas
+## Regras
 
-Skills das camadas entender, decidir e aprender nunca executam actions do MCP (a curadoria de base cria bases só a pedido); as de produzir só com pedido explícito, sempre como rascunho; só `adstart-journey-builder` cria campanhas e nunca ativa sem pedido.
+A skill só cria ou altera algo na Adstart com pedido e confirmação, sempre em rascunho (`in-edition`). Ela nunca ativa campanha, publica email ou popup nem envia disparo: colocar no ar fica com você, na interface da Adstart. A única exceção é o template de WhatsApp, que vai para aprovação da Meta ao ser criado.

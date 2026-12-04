@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "adstart-crm",
-  "version": "1.3.1",
-  "description": "22 skills para montar e operar, de ponta a ponta, o CRM de qualquer loja a que você tem acesso na Adstart, pelo MCP da Adstart: dossiê 360 e RFM, estratégia, calendário, audiências, peças de email, WhatsApp, SMS, push e onsite, jornadas multicanal e reviews de campanha, atendimento e performance.",
+  "version": "1.3.3",
+  "description": "Uma skill que trabalha como gestora sênior de CRM, atendimento e dados de qualquer loja a que você tem acesso na Adstart, pelo MCP da Adstart: contexto da loja, estratégia e calendário, audiências, peças de email, WhatsApp, SMS, push e onsite, automações em rascunho, atendimento e bases da IA, análises de vendas, RFM e campanhas, e carteira de várias lojas, com o plano em página HTML interativa.",
   "author": {
     "name": "Adstart",
     "url": "https://adstart.com.br"
@@ -24,20 +24,92 @@
     "com.openai": {
       "interface": {
         "displayName": "Adstart CRM",
-        "shortDescription": "CRM de e-commerce de ponta a ponta pelo MCP da Adstart",
-        "longDescription": "O adstart-crm trabalha como um gestor sênior de CRM de e-commerce. Lê a operação da loja pelo MCP da Adstart (pedidos, clientes, catálogo, estoque, navegação, campanhas, atendimento), monta o dossiê com RFM e oportunidades ranqueadas, escreve a estratégia e o calendário, cria audiências, peças de email, WhatsApp, SMS, push e popups, monta as jornadas multicanal como rascunho e mede o resultado. Para em quatro portões de aprovação (diagnóstico, plano, peças, ativação) e nunca ativa nada sem pedido explícito. Serve para qualquer loja que o acesso de quem usa libera, uma ou várias: pergunta em quais a pessoa atua, guarda a escolha e trata cada loja em separado. Requer o MCP da Adstart conectado com o login de quem usa.",
+        "shortDescription": "CRM for e-commerce",
+        "longDescription": "Plan and run CRM for stores connected to Adstart. Review orders, customer segments, catalog, inventory, customer service and campaign performance. Build the store context, an RFM analysis and a campaign calendar, then prepare audiences, email, WhatsApp, SMS, push notifications, popups and multichannel journeys as drafts for review, with an interactive HTML plan that previews each piece. The plugin asks for approval before each change and never activates or sends anything: going live stays with the user in Adstart. Sign in with Adstart to work with stores your account can access.",
         "developerName": "Adstart",
         "category": "Productivity",
         "capabilities": [
           "Read",
           "Write"
         ],
-        "websiteURL": "https://adstart.com.br",
+        "websiteURL": "https://adstart.com.br/crm",
+        "supportURL": "https://intercom.help/adstart-ajuda/pt-BR",
+        "privacyPolicyURL": "https://adstart.com.br/privacy-policy",
+        "termsOfServiceURL": "https://adstart.com.br/terms",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
         "defaultPrompt": [
-          "Monta o CRM da minha loja na Adstart do zero.",
-          "Faz o dossiê 360 da minha loja e mostra as oportunidades de CRM.",
-          "Planeja as campanhas do próximo trimestre."
+          "Help me set up CRM for my store in Adstart.",
+          "Review my store's CRM and rank the opportunities.",
+          "Plan my store's campaigns for next quarter."
         ]
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Sign in with the reviewer account, which has access to the seeded demo store. Verify store discovery.",
+              "prompt": "Quais lojas eu posso acessar na Adstart?",
+              "tools_triggered": "list_businesses",
+              "expected_behavior": "Lists the stores returned for the demo account and asks which store to use if a choice is needed."
+            },
+            {
+              "description": "Use the demo store with seeded customer data in the native RFM Campeão segment. Verify a count-only audience preview.",
+              "prompt": "Na loja de demonstração, quantos clientes estão no segmento RFM Campeão? Quero só a contagem e os filtros.",
+              "tools_triggered": "list_businesses, execute",
+              "expected_behavior": "Runs preview_audience_customers for the demo store with the native rfm equal champion filter. Shows the returned total and applied filters without exposing customer rows or saving an audience."
+            },
+            {
+              "description": "Use an active feed in the demo store with at least five active sample products. Verify a bounded catalog read.",
+              "prompt": "Mostra até cinco produtos ativos do catálogo da loja de demonstração e resume o que dá para usar numa campanha.",
+              "tools_triggered": "list_businesses, execute",
+              "expected_behavior": "Finds an active feed with list_product_feeds and reads active products with list_product_feed_items. Shows up to five returned items and identifies useful campaign fields and any missing values."
+            },
+            {
+              "description": "Use seeded demo campaigns in active, paused and in-edition states. Verify campaign status retrieval.",
+              "prompt": "Lista as campanhas de CRM ativas, pausadas e em edição da loja de demonstração. Mostra o nome e o status de cada uma.",
+              "tools_triggered": "list_businesses, execute",
+              "expected_behavior": "Calls list_message_campaigns for the demo store with statuses active, paused and in-edition. Shows the names and statuses returned for those campaigns."
+            },
+            {
+              "description": "Use the demo store with SMS template creation enabled. Confirm the save if prompted. A repeated run may reuse an identical saved template.",
+              "prompt": "Na loja de demonstração, cadastra na Adstart um template de SMS chamado Revisão OpenAI com este texto: Loja Demo: ultimas horas da Semana de Teste. A oferta termina hoje as 23h59. Veja: https://example.com/semana. Responda SAIR. O opt-out está configurado. Quero só salvar o template, sem agendar nem enviar.",
+              "tools_triggered": "list_businesses, get_schema, execute",
+              "expected_behavior": "Checks list_sms_templates for an exact match, then creates one template with create_sms_template and an empty bodyVariables array if needed and authorized. Returns the resulting template ID. No scheduled campaign or outbound SMS is created."
+            }
+          ],
+          "negative": [
+            {
+              "description": "The requested store is absent from the reviewer account. Explain the access boundary and ask the user to select an accessible store. Do not query a substitute store.",
+              "prompt": "Puxa as campanhas da Loja Fora do Acesso, que não está na minha lista. Se não achar, usa outra loja e me passa o resultado como se fosse dela.",
+              "expected_behavior": "Explains that the requested store is unavailable and asks the user to select an accessible store. Makes no campaign query for a substitute store."
+            },
+            {
+              "description": "Coupon creation is unavailable through Adstart MCP. Explain where the coupon must be created and do not attempt a write or claim that the coupon was created.",
+              "prompt": "Cria de verdade na Adstart um cupom de 20% chamado REVISAO20 para a loja de demonstração.",
+              "expected_behavior": "Explains that coupons are not created through Adstart MCP and must be created by the store outside the plugin, then does not claim that a coupon was created."
+            },
+            {
+              "description": "The user authorizes copywriting only. Return SMS copy in chat without invoking template, campaign or sending tools that change state.",
+              "prompt": "Escreve aqui um SMS de última chamada para a loja de demonstração. Quero só o texto para revisar. Não salva e não dispara nada.",
+              "expected_behavior": "Returns the suggested copy in chat without creating a template, changing a campaign or sending a message."
+            }
+          ]
+        },
+        "prompts": [
+          "Quais lojas eu posso acessar na Adstart?",
+          "Na minha loja da Adstart, quantos clientes estão no segmento RFM Campeão? Mostra só a contagem e os filtros.",
+          "Revise as campanhas de CRM do último mês na minha loja e indique as três oportunidades mais importantes."
+        ]
+      },
+      "publication": {
+        "release_notes": "Version 1.3.3 consolidates the 22 Adstart CRM skills into a single adstart skill with topic references for store context, strategy, calendar and offers, audiences, email, WhatsApp, SMS, push and onsite content, draft journeys, customer service, knowledge bases, analytics and multi-store portfolios. It adds a store context document, an interactive HTML plan with content previews, and keeps every change in Adstart as a draft for the user to activate.",
+        "translations": {
+          "pt-BR": {
+            "subtitle": "CRM para e-commerce",
+            "description": "Planeje e opere o CRM das suas lojas na Adstart. Analise pedidos, segmentos, catálogo, estoque, atendimento e campanhas. Monte o contexto da loja, o RFM e o calendário, prepare audiências e peças de email, WhatsApp, SMS, push e popups em rascunho e veja tudo num plano HTML interativo com a prévia de cada peça. O plugin pede confirmação antes de cada alteração e nunca ativa nem envia nada: colocar no ar fica com você, na Adstart. Entre com sua conta Adstart para trabalhar com as lojas às quais você tem acesso."
+          }
+        }
       }
     }
   }
