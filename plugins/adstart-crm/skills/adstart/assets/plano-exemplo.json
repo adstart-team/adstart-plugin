@@ -1,0 +1,579 @@
+{
+ "loja": {
+  "nome": "{Loja}",
+  "site": "https://{site}",
+  "logo": "https://cdn.{site}/logo.png",
+  "cor_primaria": "#0F766E",
+  "cor_texto": "#1F2937",
+  "fonte": "Manrope, Helvetica, Arial, sans-serif",
+  "email": {
+   "beneficios": "Frete grátis acima de R$ 199 · Troca em 30 dias · Até 6x sem juros",
+   "menu": [
+    {
+     "label": "Novidades",
+     "url": "https://{site}/novidades"
+    },
+    {
+     "label": "Mais vendidos",
+     "url": "https://{site}/mais-vendidos"
+    },
+    {
+     "label": "Ofertas",
+     "url": "https://{site}/ofertas"
+    }
+   ],
+   "selos": [
+    {
+     "t": "Troca fácil",
+     "s": "30 dias para trocar"
+    },
+    {
+     "t": "6x sem juros",
+     "s": "ou à vista no Pix"
+    },
+    {
+     "t": "Frete grátis",
+     "s": "acima de R$ 199"
+    }
+   ],
+   "ajuda": {
+    "titulo": "Ficou com dúvida?",
+    "texto": "A gente responde no WhatsApp, de segunda a sexta, das 9h às 18h.",
+    "botao": "Falar no WhatsApp",
+    "url": "https://wa.me/5511999999999"
+   },
+   "redes": [
+    {
+     "network": "instagram",
+     "url": "https://instagram.com/{loja}"
+    },
+    {
+     "network": "whatsapp",
+     "url": "https://wa.me/5511999999999"
+    }
+   ],
+   "rodape": "{Loja} · {razão social}<br>{endereço} · CNPJ {cnpj}",
+   "porque": "Você recebe este email porque comprou ou se cadastrou na {Loja}.",
+   "botao": "pill",
+   "feed_id": "FEED_ID",
+   "nota_precos": "Preços consultados em {dd/mm}.",
+   "produtos_exemplo": [
+    {
+     "itemId": "SKU-1",
+     "title": "{Produto 1}",
+     "imageLink": "https://cdn.{site}/p/produto-1.jpg",
+     "link": "https://{site}/p/produto-1",
+     "priceAmount": 129.9,
+     "priceCurrency": "BRL",
+     "salePriceAmount": 109.9,
+     "salePriceCurrency": "BRL"
+    },
+    {
+     "itemId": "SKU-2",
+     "title": "{Produto 2}",
+     "imageLink": "https://cdn.{site}/p/produto-2.jpg",
+     "link": "https://{site}/p/produto-2",
+     "priceAmount": 59.9,
+     "priceCurrency": "BRL"
+    }
+   ]
+  }
+ },
+ "plano": {
+  "etiqueta": "{Loja} · Plano de CRM · portão 2 · {dd/mm/aaaa}",
+  "versao": "versão 1 · {dd/mm}",
+  "titulo": "Recompra primeiro, Black Friday depois.",
+  "titulo_dim": "Montado a partir do diagnóstico de {dd/mm} e do contexto da loja.",
+  "lead": "Abra um envio na agenda ou uma peça na galeria para ver para quem vai, o assunto, a oferta e como chega.",
+  "destaques": [
+   "4 envios de 17/11 a 28/11",
+   "2 automações em rascunho",
+   "nada criado na Adstart ainda"
+  ],
+  "ano": 2026,
+  "portao": 2,
+  "cta": {
+   "t": "Para aprovar",
+   "p": "Responda as confirmações. Nada é criado na Adstart antes disso."
+  },
+  "rodape": "Plano versão 1 · nada é criado ou enviado antes da aprovação; ativar e publicar ficam com você, na interface da Adstart."
+ },
+ "partida": {
+  "etiqueta": "Ponto de partida",
+  "titulo": "Como a conta está",
+  "lead": "Os números que decidem a ordem do plano.",
+  "stats": [
+   {
+    "v": "6.120",
+    "l": "clientes compraram nos últimos 24 meses"
+   },
+   {
+    "v": "31%",
+    "l": "da receita vem de recompra (estimado)"
+   },
+   {
+    "v": "71 dias",
+    "l": "ciclo médio até a 2ª compra"
+   },
+   {
+    "v": "0",
+    "l": "automações rodando hoje"
+   }
+  ],
+  "fonte": "Fontes: exportação de pedidos de {dd/mm} (Modo 1) e preview das audiências."
+ },
+ "estrategia_fluxo": {
+  "etiqueta": "A estratégia em um desenho",
+  "titulo": "Como o CRM vai funcionar",
+  "fluxos": [
+   {
+    "titulo": "Do segmento à mensagem",
+    "nos": [
+     {
+      "tipo": "segmento",
+      "t": "Novo",
+      "s": "1 compra, até 1,5 × ciclo"
+     },
+     {
+      "tipo": "canal",
+      "t": "2ª compra",
+      "s": "email D+7 e D+21"
+     },
+     {
+      "tipo": "decisao",
+      "t": "Comprou?",
+      "sim": [
+       {
+        "tipo": "tag",
+        "t": "vira Fiel"
+       }
+      ],
+      "nao": [
+       {
+        "tipo": "canal",
+        "t": "Reativação",
+        "s": "após 1,5 × ciclo"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "feito": {
+  "etiqueta": "Na conta hoje",
+  "titulo": "O que já existe na Adstart",
+  "itens": [
+   {
+    "t": "<b>Status de pedido</b> pela plataforma da loja: fica como está.",
+    "status": "ok"
+   },
+   {
+    "t": "<b>Carrinho abandonado</b> não existe: entra primeiro.",
+    "status": "pendente"
+   }
+  ]
+ },
+ "combinado": {
+  "etiqueta": "Portão 2",
+  "titulo": "O que combinamos",
+  "decisoes": [
+   {
+    "t": "Sem cupom no carrinho",
+    "p": "O E1 lembra; só o E2 oferece frete grátis."
+   },
+   {
+    "t": "Teto de 10% para Fiel",
+    "p": "Padrão Adstart até a margem ser confirmada."
+   }
+  ]
+ },
+ "publicos": {
+  "lead": "Tamanho real pelo preview da Adstart.",
+  "colunas": [
+   "Público",
+   "Regra",
+   "Clientes"
+  ],
+  "linhas": [
+   [
+    "Campeão",
+    "RFM nativo champion",
+    "392"
+   ],
+   [
+    "Fiel",
+    "RFM nativo loyal",
+    "1.140"
+   ],
+   [
+    "Novo",
+    "1 pedido, até 106 dias",
+    "1.100"
+   ]
+  ],
+  "nota": "Fonte: preview_audience_customers em {dd/mm}."
+ },
+ "matriz": {
+  "colunas": [
+   "Tema",
+   "Campeão",
+   "Fiel",
+   "Novo"
+  ],
+  "linhas": [
+   [
+    "Black Friday",
+    "✔ acesso antecipado",
+    "✔",
+    "—"
+   ]
+  ],
+  "limite_semanal": {
+   "colunas": [
+    "Semana",
+    "Campeão",
+    "Fiel",
+    "Novo"
+   ],
+   "linhas": [
+    [
+     "17 a 23/11",
+     "1",
+     "1",
+     "0"
+    ],
+    [
+     "24 a 30/11",
+     "2",
+     "2",
+     "1"
+    ]
+   ]
+  },
+  "nota": "Nunca dois envios no mesmo dia para a mesma pessoa."
+ },
+ "temas": [
+  {
+   "cod": "bf",
+   "nome": "Black Friday",
+   "cor": "#111111"
+  },
+  {
+   "cod": "rec",
+   "nome": "Recompra"
+  }
+ ],
+ "envios": [
+  {
+   "id": "E01",
+   "data": "17/11",
+   "hora": "09:00",
+   "canal": "email",
+   "tema": "Black Friday",
+   "tema_cod": "bf",
+   "publico": "Campeão",
+   "tamanho": "392",
+   "status": "a criar",
+   "nome": "{Loja} | Black Friday | E01 acesso antecipado",
+   "ideia": "Acesso antecipado sem desconto: reconhecimento, não oferta.",
+   "assuntos": [
+    {
+     "t": "Você vê primeiro",
+     "rec": true
+    },
+    {
+     "t": "24 horas antes de todo mundo"
+    }
+   ],
+   "pre": "A seleção abre para você hoje; para a base, só na terça.",
+   "botao": "Ver a seleção",
+   "link": "https://{site}/black",
+   "oferta": "nenhuma (acesso antecipado)",
+   "vitrine": "4 heróis com estoque (catálogo de {dd/mm})",
+   "pendencia": "criar o template depois do portão 2",
+   "documento": {
+    "root": {
+     "type": "EmailLayout",
+     "data": {
+      "childrenIds": [
+       "logo",
+       "titulo",
+       "texto",
+       "cta",
+       "div",
+       "rodape"
+      ]
+     }
+    },
+    "logo": {
+     "type": "Image",
+     "data": {
+      "props": {
+       "url": "https://cdn.{site}/logo.png",
+       "alt": "{Loja}",
+       "linkUrl": "https://{site}",
+       "width": 140
+      },
+      "style": {
+       "textAlign": "center",
+       "padding": {
+        "top": 28,
+        "right": 24,
+        "bottom": 8,
+        "left": 24
+       }
+      }
+     }
+    },
+    "titulo": {
+     "type": "Heading",
+     "data": {
+      "props": {
+       "text": "Você vê primeiro",
+       "level": "h1"
+      },
+      "style": {
+       "textAlign": "center",
+       "fontSize": 32,
+       "fontWeight": 800,
+       "color": "#1F2937",
+       "padding": {
+        "top": 24,
+        "right": 24,
+        "bottom": 8,
+        "left": 24
+       }
+      }
+     }
+    },
+    "texto": {
+     "type": "Text",
+     "data": {
+      "props": {
+       "text": "A seleção da Black Friday está aberta para você 24 horas antes de todo mundo. Sem código, é só escolher."
+      },
+      "style": {
+       "textAlign": "center",
+       "fontSize": 16,
+       "lineHeight": 24,
+       "color": "#374151",
+       "padding": {
+        "top": 8,
+        "right": 32,
+        "bottom": 16,
+        "left": 32
+       }
+      }
+     }
+    },
+    "cta": {
+     "type": "Button",
+     "data": {
+      "props": {
+       "text": "Ver a seleção",
+       "url": "https://{site}/black",
+       "buttonBackgroundColor": "#0F766E",
+       "buttonTextColor": "#FFFFFF",
+       "buttonStyle": "pill",
+       "size": "large"
+      },
+      "style": {
+       "textAlign": "center",
+       "padding": {
+        "top": 16,
+        "right": 24,
+        "bottom": 32,
+        "left": 24
+       }
+      }
+     }
+    },
+    "div": {
+     "type": "Divider",
+     "data": {
+      "props": {
+       "lineColor": "#E5E7EB",
+       "lineHeight": 1
+      },
+      "style": {
+       "padding": {
+        "top": 8,
+        "right": 24,
+        "bottom": 8,
+        "left": 24
+       }
+      }
+     }
+    },
+    "rodape": {
+     "type": "Text",
+     "data": {
+      "props": {
+       "text": "Você recebe este email porque comprou na {Loja}."
+      },
+      "style": {
+       "textAlign": "center",
+       "fontSize": 12,
+       "lineHeight": 18,
+       "color": "#6B7280",
+       "padding": {
+        "top": 8,
+        "right": 24,
+        "bottom": 24,
+        "left": 24
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "E02",
+   "data": "18/11",
+   "hora": "10:00",
+   "canal": "whatsapp",
+   "tema": "Black Friday",
+   "tema_cod": "bf",
+   "publico": "Campeão com opt-in de WhatsApp",
+   "tamanho": "210",
+   "status": "a criar",
+   "nome": "{loja}_bf_acesso_antecipado",
+   "ideia": "Lembrete curto para quem não abriu o E01.",
+   "oferta": "nenhuma",
+   "whatsapp": {
+    "categoria": "MARKETING",
+    "header": {
+     "texto": "Acesso antecipado"
+    },
+    "corpo": "Oi! A seleção da Black Friday está aberta só para você até amanhã. *Sem código*, é só escolher.",
+    "rodape": "Responda SAIR para não receber mais",
+    "botoes": [
+     {
+      "texto": "Ver a seleção",
+      "url": "https://{site}/black"
+     }
+    ]
+   }
+  }
+ ],
+ "automacoes": {
+  "etiqueta": "Rodam sozinhas",
+  "titulo": "Automações",
+  "itens": [
+   {
+    "titulo": "Carrinho abandonado",
+    "status": "a criar",
+    "lead": "Email em 1 h; email com frete em 24 h.",
+    "nos": [
+     {
+      "tipo": "inicio",
+      "t": "Carrinho aberto",
+      "s": "gatilho cart"
+     },
+     {
+      "tipo": "espera",
+      "t": "1 h"
+     },
+     {
+      "tipo": "canal",
+      "t": "Email E1",
+      "s": "lembrete, sem cupom",
+      "msg": "CA1"
+     },
+     {
+      "tipo": "espera",
+      "t": "24 h"
+     },
+     {
+      "tipo": "decisao",
+      "t": "Ainda aberto?",
+      "nao": [
+       {
+        "tipo": "fim",
+        "t": "comprou: sai"
+       }
+      ]
+     },
+     {
+      "tipo": "canal",
+      "t": "Email E2",
+      "s": "frete grátis",
+      "msg": "CA2"
+     }
+    ],
+    "mensagens": [
+     {
+      "id": "CA1",
+      "quando": "1 h",
+      "canal": "email",
+      "titulo": "E1 · lembrete",
+      "nome": "{Loja} | Carrinho abandonado | E1 (1h)",
+      "assuntos": [
+       {
+        "t": "Seu carrinho ficou aqui",
+        "rec": true
+       }
+      ],
+      "pre": "Troca em 30 dias e frete grátis acima de R$ 199",
+      "botao": "Voltar ao carrinho",
+      "link": "https://{site}/carrinho",
+      "oferta": "nenhuma",
+      "corpo_html": "<p>Você deixou alguns itens no carrinho. Eles ainda estão separados para você.</p>"
+     },
+     {
+      "id": "CA2",
+      "quando": "24 h",
+      "canal": "email",
+      "titulo": "E2 · frete",
+      "nome": "{Loja} | Carrinho abandonado | E2 (24h)",
+      "assuntos": [
+       {
+        "t": "Frete grátis para fechar o seu pedido",
+        "rec": true
+       }
+      ],
+      "botao": "Finalizar com frete grátis",
+      "oferta": "frete grátis acima de R$ 199",
+      "banner": {
+       "rotulo": "Só hoje",
+       "titulo": "Frete por nossa conta"
+      },
+      "corpo_html": "<p>O frete fica por nossa conta até amanhã.</p>"
+     }
+    ],
+    "nota": "Cooldown e entryMode se ajustam na interface antes de ativar."
+   }
+  ]
+ },
+ "extras": [
+  {
+   "titulo": "Política de oferta",
+   "nav": "Ofertas",
+   "etiqueta": "Regras",
+   "md": "| Segmento | Teto |\n|---|---|\n| Campeão | sem desconto |\n| Fiel | 10% (padrão Adstart) |"
+  }
+ ],
+ "confirmacoes": {
+  "etiqueta": "Para você confirmar",
+  "titulo": "O que precisa da sua resposta",
+  "itens": [
+   {
+    "q": "Margem mínima depois do desconto: 22%?",
+    "r": "Sim, 22%.",
+    "quando": "15/11"
+   },
+   {
+    "q": "WhatsApp só para quem deu opt-in no checkout?"
+   }
+  ]
+ },
+ "depois": {
+  "titulo": "Fica para a próxima rodada",
+  "itens": [
+   {
+    "t": "<b>Reposição</b> para Fiéis, quando os produtos de recompra estiverem marcados."
+   }
+  ]
+ }
+}

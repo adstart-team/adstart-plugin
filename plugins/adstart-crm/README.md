@@ -1,130 +1,71 @@
 # adstart-crm
 
-Plugin de skills para que um cliente da Adstart monte sua estratégia e suas campanhas de CRM ponta a ponta com o mínimo de esforço, olhando a operação inteira (pedidos, clientes, produtos, estoque, afinidades, sazonalidade, navegação, atendimento) como um gestor sênior de CRM de e-commerce faria. Tudo passa pelo MCP da Adstart (`list_businesses` do MCP da Adstart, `search`, `get_schema`, `execute` em Code Mode) e pelas referências comuns em `shared/`.
+Plugin para que um cliente da Adstart monte e opere o CRM da loja ponta a ponta com o mínimo de esforço, olhando a operação inteira (pedidos, clientes, produtos, estoque, navegação, campanhas, atendimento) como uma gestora sênior de CRM de e-commerce faria. Tudo passa pelo MCP da Adstart (`list_businesses`, `search`, `get_schema`, `execute` em Code Mode).
+
+A partir da versão 1.3.3, o plugin traz **uma skill só**, `adstart`, no lugar das 22 skills e da pasta `shared/` das versões anteriores. A skill é autocontida: a `SKILL.md` diz como começar, as regras e onde está cada assunto, e o detalhe fica em `references/`, lido sob demanda conforme o pedido.
 
 ## Estrutura
 
 ```
 adstart-crm/
 ├── README.md                 # este arquivo
-├── ATALHOS.md                # caminho curto para quem já roda CRM: o que trazer, o que o plugin pula, chamadas diretas
 ├── INSTALL.md                # como instalar no Claude e no ChatGPT/Codex
-├── .mcp.json                 # MCP da Adstart (https://mcp.adstart.cloud/mcp), conectado com login OAuth ao instalar no Claude Code
-├── shared/                   # referências comuns a todas as skills
-│   ├── lojas.md                  # em qual loja a skill atua: registro adstart-lojas.md, escolha entre as lojas do acesso, mais de uma loja
-│   ├── tipos-de-operacao.md      # o que muda por tipo de operação (reposição, sazonal, ticket alto, B2B, assinatura, catálogo curto) e o ciclo usado quando não dá para medir
-│   ├── calendario-varejo-br.md   # datas comerciais do varejo brasileiro, ano a ano, e o ritmo T-menos
-│   ├── rfm-e-segmentos.md        # RFM e os 5 segmentos (Campeão, Fiel, Novo, Em risco, Hibernando) + RFM nativo e CDP
-│   ├── politica-de-oferta.md     # o que oferecer (e o que não oferecer) a cada segmento; premissas padrão do plugin
-│   ├── formato-dossie.md         # formato do dossiê da loja que as skills produzem e consomem
-│   ├── message-brief.md          # brief único de uma campanha + nomenclatura padrão de audiência, campanha e template
-│   ├── brand-voice.md            # formato do guia de voz da loja (voz-<slug>.md): traços, eixos, vocabulário, frases, regras, assinatura, voz por canal
-│   ├── copywriting.md            # método de copy por canal: promessa → motivo → prova → ação, aberturas, prova, urgência, formatos, regras de SMS/push/WhatsApp/popup, consistência
-│   ├── cdp-modelo-de-dados.md    # a CDP como modelo de dados: entidades, relacionamentos, formulários; o que o MCP faz; padrões A/B; privacidade
-│   ├── cdp-por-vertical.md       # playbook por nicho: o que coletar, como, e o que cada campo destrava
-│   └── mcp-fontes.md             # mapa das fontes de dados no MCP e seus quirks verificados (16 out 2026)
-└── skills/                   # 22 skills (uma por pasta: SKILL.md, references/, evals/, às vezes scripts/ e assets/)
-    ├── adstart-crm-import/, adstart-business-360/ … adstart-voice-of-customer/, adstart-brand-voice/     # camada 1
-    ├── adstart-crm-strategy/, adstart-cdp-model/, adstart-campaign-calendar/, adstart-offer-policy/     # camada 2
-    ├── adstart-audience-builder/, adstart-email-template/ … adstart-onsite/, adstart-journey-builder/   # camada 3
-    ├── adstart-campaign-review/ … adstart-performance-review/                     # camada 4
-    └── adstart-crm/              # skill 22, o orquestrador
+├── LICENSE
+├── plugin.json               # manifesto para o diretório (com a extensão com.openai)
+├── .claude-plugin/           # manifesto e ícone do Claude
+├── .codex-plugin/            # manifesto do Codex/ChatGPT
+├── .mcp.json                 # MCP da Adstart (https://mcp.adstart.cloud/mcp) para o Claude Code e o Codex
+├── mcp.json                  # MCP da Adstart com login OAuth, para o pacote do diretório
+├── mcp.openai.json           # MCP com o cliente OAuth da OpenAI, para o pacote do diretório público da OpenAI
+├── assets/icon.png
+└── skills/
+    └── adstart/
+        ├── SKILL.md              # regras, começo de cada conversa, mapa de assuntos, entregas
+        ├── references/           # um arquivo por assunto (ver abaixo)
+        ├── scripts/
+        │   ├── contexto_docx.py      # gera o contexto-da-loja.docx
+        │   ├── montar_plano.py       # gera o plano-{loja}.html interativo
+        │   └── validate_document.py  # pré-voo dos templates de email
+        └── assets/
+            ├── plano.html            # template da página do plano
+            └── plano-exemplo.json    # exemplo de entrada do plano
 ```
 
-Cada skill é autocontida (pode ser instalada sozinha em `~/.claude/skills/`), mas todas leem `shared/` pelo caminho relativo `../../shared/` e produzem ou consomem o **dossiê da loja** (`dossie-<slug>.md`), que é o contrato entre elas. Quem instala uma skill isolada deve copiar `shared/` junto.
+## O que a skill cobre
 
-## As 22 skills, em 4 camadas
-
-O desenho original de 16 out 2026 tinha 13 skills; o ajuste do mesmo dia separou a camada "produzir" em skills de **peça** por canal (email, WhatsApp, SMS, push, onsite) e uma única skill dona da **campanha** multicanal, o que levou a lista a 16. Em 22 out 2026 entraram a 17ª, `adstart-cx-review` (camada 4, atendimento), e a 18ª, `adstart-performance-review` (camada 4, performance da operação inteira: mídia, tráfego, conversão, pagamento, estoque, CRM). Em 10 nov 2026 entrou a 19ª, `adstart-brand-voice` (camada 1): até então a voz da marca morava em quatro linhas do kit de marca da skill de email, cada skill de peça inferia o tom sozinha e ninguém conferia se email, WhatsApp, SMS, push e popup da mesma campanha soavam como a mesma loja; com ela vieram `shared/brand-voice.md`, `shared/copywriting.md` e a conferência de voz do portão 3 do orquestrador. Ainda em 10 nov 2026 entrou a 20ª, `adstart-crm-import` (camada 1): o plugin tratava toda loja como se começasse do zero, e quem já rodava CRM em outra ferramenta tinha de esperar o raio-x, aceitar segmentos com nomes que não usava e reescrever a estratégia; com ela vieram o **dossiê declarado** (`shared/formato-dossie.md`), a tabela **"Segmentos do usuário"** com `segment-rules.json` para o script do dossiê (`shared/rfm-e-segmentos.md`), o modo `importar` e o perfil `experiente` do orquestrador (a 21ª) e a página `ATALHOS.md`. Ainda em 10 nov 2026 entrou a 21ª, `adstart-cdp-model` (camada 2): a CDP da Adstart é um modelo de dados com entidades, relacionamentos e formulários, e o plugin a usava só para consentimento e RFM; com ela vieram `shared/cdp-modelo-de-dados.md`, `shared/cdp-por-vertical.md`, a seção 13 do dossiê e a seção 8b da estratégia. Todas as 21 skills de trabalho mais o orquestrador existem em `skills/`; a coluna "Arquivos" lista o que cada uma tem além de `SKILL.md` e `evals/evals.json`.
-
-### Camada 1: entender (lê, nunca altera nada)
-
-| # | Skill | O que faz | Entrada | Saída | Arquivos |
-|---|---|---|---|---|---|
-| 20 | `adstart-crm-import` | Importa o que a loja já tem de CRM (estratégia, segmentação própria, calendário, réguas, resultados de outra ferramenta, manual de marca, política de desconto; qualquer formato) para os contratos do plugin, com marca de origem em cada campo (importado / inferido / não informado), tabela "Segmentos do usuário" + `segment-rules.json`, e o **dossiê declarado** em 10 perguntas para quem conhece a loja e não quer esperar o raio-x; `importacao-<slug>.md` diz o que foi importado, o que confirmar, o que o plugin pula e o que ainda vale calcular | material do usuário ou as 10 perguntas | `importacao-<slug>.md`; `dossie-<slug>.md` declarado; `estrategia-`, `calendario-` + briefs, `ofertas-`, `voz-<slug>.md` conforme o material | `scripts/extract_text.py` (docx, xlsx, csv → markdown); refs `mapa-de-conversao`, `dossie-declarado`, `segmentos-do-usuario` |
-| 1 | `adstart-business-360` | Dossiê 360 da loja: fontes, KPIs, RFM e segmentos, coortes de recompra, receita por categoria, afinidades, sazonalidade própria, estoque, funil, voz do cliente e **oportunidades ranqueadas por receita potencial** com premissas | businessId | `dossie-<slug>.md` + `adstart-crm-workspace/<slug>/` (CSVs, `analysis.json`) | `scripts/analyze_store.py`, `download_exports.py`, `test_analyze_store.py`; refs `extracao-mcp`, `analises`, `oportunidades` |
-| 2 | `adstart-audience-explorer` | Dimensiona segmentos e audiências candidatas com o catálogo de filtros e `preview_audience_customers` (inclusive RFM nativo), sem criar nada | dossiê | `audiencias-<slug>.md` (filtros em JSON, total real) | refs `filtros-catalogo`, `audiencias-padrao` |
-| 3 | `adstart-catalog-intel` | Feed, estoque, giro, margem (se informada), afinidades e "heróis" por objetivo e segmento; sinaliza feed inutilizável e ruptura | dossiê + feed + estoque | `catalogo-<slug>.md` | refs `extracao-catalogo`, `herois-por-objetivo`, `formato-catalogo` |
-| 4 | `adstart-voice-of-customer` | Voz do cliente a partir das bases de conhecimento, qualidade, sugestões pendentes e fontes do usuário: objeções por tema, promessas da loja, prova social | bases de conhecimento (+ avaliações do usuário) | `voz-do-cliente-<slug>.md` (seção 10 do dossiê) | refs `temas-e-objecoes`, `promessas-e-prova-social`, `fontes-externas` |
-| 19 | `adstart-brand-voice` | Guia de voz da **marca** (não do cliente): personalidade em 3 traços, eixos de proximidade, energia e vocabulário, como fala de preço, erro, urgência e elogio, vocabulário da marca e do cliente, frases certas e erradas, emoji, exclamação, tratamento com gênero, assinatura e voz por canal (email, WhatsApp, SMS, push, popup, IA), a partir do usuário, do site (WebFetch), dos templates publicados e aprovados (`list_email_templates`, `list_whatsapp_templates`) e da voz do cliente, com tudo que foi inferido marcado; roda logo antes das peças | usuário + site + templates + `voz-do-cliente-<slug>.md` (+ kit de marca) | `voz-<slug>.md` (formato em `shared/brand-voice.md`) | refs `extracao`, `inferencia` |
-
-### Camada 2: decidir (planeja; não executa)
-
-| # | Skill | O que faz | Entrada | Saída | Arquivos |
-|---|---|---|---|---|---|
-| 5 | `adstart-crm-strategy` | Estratégia do período: objetivos com meta, segmentos prioritários, jornadas always-on em ordem de ativação, mix de canal, frequência e supressão, KPIs, aprovações | dossiê | `estrategia-<slug>.md` | refs `jornadas-always-on`, `priorizacao`, `template-estrategia`; `evals/exemplo-estrategia-prontidao.md` |
-| 6 | `adstart-campaign-calendar` | Calendário cruzando `shared/calendario-varejo-br.md` com a sazonalidade própria e o estoque, T-menos por data, orçamento de frequência, um brief por campanha | estratégia (+ dossiê) | `calendario-<slug>.md` + `brief-<slug>-<campanha>.md` | refs `fases-e-tminus`, `orcamento-de-frequencia`, `template-calendario` |
-| 21 | `adstart-cdp-model` | Modelo de dados da CDP para o nicho: entidades com campos tipados (criança, pet, veículo, perfil fitness, receita...), relacionamentos com o cliente, formulários por momento (pós-compra, boas-vindas, WhatsApp, quiz, popup), campo → uso (audiência, jornada, personalização, vitrine), plano de coleta com meta e privacidade (crianças pelo responsável, nada sensível); especificação para criar na interface, porque o MCP não cria definições; confere pelo schema depois | dossiê (vertical, seção 13) + `shared/cdp-por-vertical.md` + inventário da CDP | `cdp-<slug>.md` | refs `inventario`, `formularios`, `template-cdp` |
-| 7 | `adstart-offer-policy` | Política de oferta: teto por segmento ajustado à margem, cupons, frete, brinde, cashback, guardrails, o que nunca oferecer, modelo da seção "Oferta" do brief | dossiê (+ estratégia, margem) | `ofertas-<slug>.md` | refs `guardrails-de-margem`, `mecanicas-e-cupons`, `template-ofertas` |
-
-### Camada 3: produzir (cria na Adstart, sempre como rascunho e sempre a pedido)
-
-Campanhas na Adstart são **multicanal**: uma campanha é um grafo de nós (email, WhatsApp, SMS, push, esperas, decisões, tags), não um canal. Por isso esta camada separa **peças** de **campanha**: as skills de canal só produzem templates e ativos, e uma única skill é dona do grafo. Todas partem do mesmo **message brief** (`shared/message-brief.md`) para que email, WhatsApp, SMS e push digam a mesma coisa em tons diferentes, do mesmo **guia de voz** (`voz-<slug>.md`, de `adstart-brand-voice`) para que soem como a mesma loja, e do mesmo **método de copy** (`shared/copywriting.md`: promessa → motivo → prova → ação, prova com dado, urgência honesta, regras por canal). A estratégia (camada 2) decide o mix de canal por etapa; o orquestrador confere a voz entre as peças no portão 3.
-
-| # | Skill | O que faz | Entrada | Saída | Arquivos |
-|---|---|---|---|---|---|
-| 8 | `adstart-audience-builder` | Cria as audiências planejadas (catálogo → `preview_audience_customers` → duplicata → `create_audience` → `get_audience`), nome `<Loja> \| <Segmento ou gatilho> \| <recorte>`, escreve o id no brief | brief ou calendário | audiências criadas (ids) | refs `filtros-audiencia`, `audiencias-padrao`, `mcp-workflow` |
-| 9 | `adstart-email-template` | A peça de email on-brand e otimizada para conversão pelo builder (`create_email_template_from_builder_document`); escreve o kit de marca visual (`adstart-brand-kit-<slug>.md`) e a "Mensagem central" do brief que os outros canais reaproveitam | brief + `voz-<slug>.md` + kit de marca | templates de email (ids) | refs `components`, `copy` (só o específico de email; o método está em `shared/copywriting.md`), `design`, `objectives`, `mcp-workflow`; `assets/`, `scripts/` |
-| 10 | `adstart-whatsapp-template` | A peça de WhatsApp (catálogo → `create_whatsapp_template_request` → acompanhamento da Meta): categoria, `body_variables`, botões, mídia, nome técnico | brief + `voz-<slug>.md` | templates WhatsApp (ids, `templateStatus`) | refs `mcp-workflow`, `modelos`, `aprovacao-meta` |
-| 11 | `adstart-sms-template` | A peça de SMS: 160 caracteres contados, loja no início, um link, prazo, opt-out só com fluxo, última chamada e transacional | brief + `voz-<slug>.md` | templates SMS (ids) | refs `mcp-workflow`, `modelos` |
-| 12 | `adstart-push-template` | A peça de push: título ≤ 40, corpo ≤ 90, URL com UTM, ícone e badge; reforço do mesmo dia de um email | brief + `voz-<slug>.md` | templates push (ids) | refs `mcp-workflow`, `modelos` |
-| 13 | `adstart-onsite` | Popups e barras (captura com cupom, aviso de oferta, exit intent, frete) com `draftConfig`, gatilho, frequência, páginas e agenda; publica só a pedido | brief + `voz-<slug>.md` | popups (ids) | refs `catalogo-onsite`, `ux-e-modelos` |
-| 14 | `adstart-journey-builder` | **Dona da campanha**: `create_message_campaign_draft` → `add_message_campaign_flow_node` (canais, esperas, decisões, A/B, tags), confere o grafo, corrige, clona, checklist pré-ativação; nunca ativa sem pedido | brief + ids de peças e audiências | campanha em rascunho (id, grafo) | refs `mcp-workflow`, `biblioteca-de-grafos`, `checklist-pre-ativacao` |
-
-### Camada 4: aprender (mede e realimenta)
-
-| # | Skill | O que faz | Entrada | Saída | Arquivos |
-|---|---|---|---|---|---|
-| 15 | `adstart-campaign-review` | Lê métricas, eventos, pedidos e benchmark; funil, alertas de entregabilidade, receita atribuída com janela, A/B com significância; manter / ajustar / parar | campanhas ativas + briefs | `review-<slug>-<periodo>.md` | refs `extracao-mcp`, `analise` |
-| 16 | `adstart-knowledge-base-curator` | Transforma objeções, aprendizados e promoções ativas em bases de conhecimento, com o exemplo de resposta na voz da loja (`voz-<slug>.md`); cria/atualiza e aprova sugestões só a pedido, no fluxo obrigatório | review + voz do cliente + campanhas ativas + `voz-<slug>.md` | bases criadas/atualizadas (ids) | refs `mcp-workflow`, `formato-base` |
-| 17 | `adstart-cx-review` | Review de atendimento com olhar de líder de CX: prontidão pelo MCP (bases, sugestões como motivos de não resposta, promoções sem base, jornadas pós-compra, `hasOpenTicket`) e, com exportação do helpdesk, indicadores (taxa de contato, FRT, TMR, FCR, CSAT, contenção da IA), Pareto de motivos e evitáveis, scorecard de QA de atendentes e IA, melhorias de processo ranqueadas e itens de base prontos | bases, sugestões, campanhas (MCP) + exportação do usuário (opcional) | `atendimento-<slug>-<periodo>.md`, `bases-propostas-<slug>-<periodo>.md` | `scripts/analyze_tickets.py`, `test_analyze_tickets.py`; refs `fontes-e-extracao`, `taxonomia-motivos`, `indicadores`, `scorecard-qa`, `melhorias-de-processo`, `template-relatorio` |
-| 18 | `adstart-performance-review` | Review de performance da operação inteira com olhar de Líder de Performance: pedidos (receita, ticket, pagamento, frete, origem), mídia (`meta_ads_data`, `google_ads_data`), tráfego e funil (`ga4_data`, navegação), estoque e feed, CRM e benchmark do setor; período A vs anterior e vs ano anterior; árvore e ponte de receita, ranking de restrição (Teoria das Restrições) com receita recuperável, ruído estatístico, ROAS marginal e MER; plano de ação com dono, prazo, impacto em R$, 'o que não fazer' e metas; escada de fontes (nativa → fallback pelo GA4 por origem/mídia → indisponível) dizendo o que foi usado no lugar e o que conectar; linguagem simples | businessId + período (+ margem, metas) | `performance-<slug>-<periodo>.md` + `adstart-crm-workspace/<slug>/performance-<periodo>/` | `scripts/analyze_performance.py`, `make_fixture.py`, `test_analyze_performance.py`, `download_exports.py`; refs `conceitos`, `fontes-por-area`, `extracao-mcp`, `limiares`, `plano-de-acao`, `template-relatorio` |
-
-### Skill 22: orquestrador `adstart-crm`
-
-`skills/adstart-crm/`: entrega o plano do portão 2 como **página HTML na marca da loja** (`plano-<slug>.html`: cores, logo e fonte do kit de marca; a Adstart só como logo no cabeçalho; documento de leitura com ponto de partida, estratégia e automações como **diagramas de fluxo**, decisões, públicos, matriz tema × público, agenda semana a semana com cada envio como ficha + prévia, confirmações; dados em `plano-<slug>.json`, esquema em `skills/adstart-crm/references/plano-json.md`, render em `scripts/render_plano.py`), com os `.md` como contrato; recebe "monta meu CRM" e encadeia 1 → 2/3/4 → 5 → 6/7 → 8 → 19 → 9 a 13 → 14 → 15/16/17/18, parando em quatro portões de aprovação (diagnóstico, plano, peças, ativação). Para quem já roda CRM, o modo `importar` começa pela 20 (`adstart-crm-import`), marca o perfil como `experiente` (portões na forma curta, nomes de segmento do usuário, nada do básico explicado), transforma o portão 1 numa linha e segue no modo pedido sem refazer o que foi importado; o caminho está resumido em `ATALHOS.md`. No portão 3 faz a **conferência de voz** de cada campanha: promessa, oferta com prazo, destino, tratamento, assinatura e vocabulário iguais em todas as peças, nenhuma palavra fora do guia; divergência volta para a skill de peça antes do grafo (modelo do resumo em `skills/adstart-crm/references/portoes.md`). Não substitui nenhuma skill: só lê o estado da pasta de trabalho (dossiê, estratégia, calendário, briefs, guia de voz, ids) e chama a próxima.
-
-## Ordem de execução
-
-1. `adstart-business-360`: sem o dossiê nenhuma outra skill tem com o que trabalhar. Complementos de leitura: `adstart-audience-explorer`, `adstart-catalog-intel`, `adstart-voice-of-customer`. Quem já conhece a loja ou traz material de CRM entra por `adstart-crm-import`, que escreve o dossiê **declarado** (e o que mais o material cobrir); o calculado completa depois, se o usuário quiser.
-2. `adstart-crm-strategy` → `adstart-campaign-calendar` + `adstart-offer-policy` (decidir), com aprovação do usuário no fim; `adstart-cdp-model` quando a seção 13 do dossiê aponta lacuna de dado para a vertical (a estratégia decide quais dados valem o período; a skill desenha entidades e formulários).
-3. `adstart-audience-builder` → `adstart-brand-voice` (se `voz-<slug>.md` não existe; só leitura, lê o kit de marca quando já há um) → peças (`adstart-email-template`, `adstart-whatsapp-template`, `adstart-sms-template`, `adstart-push-template`, `adstart-onsite`) → conferência de voz no portão 3 → `adstart-journey-builder` (produzir).
-4. `adstart-campaign-review`, `adstart-cx-review` e `adstart-performance-review` → `adstart-knowledge-base-curator` e de volta à `adstart-crm-strategy` (aprender) para fechar o ciclo. O `adstart-performance-review` também pode ser a porta de entrada quando a pergunta é da operação inteira ("por que a receita caiu?", "vale subir a verba?") e não só de CRM.
-
-## Regras que valem para todas as skills
-
-- **Leitura nunca vira escrita.** Skills das camadas 1, 2 e 4 não executam nenhuma action do MCP (exceção: a curadoria de bases, só a pedido). Skills da camada 3 executam actions só com pedido explícito do usuário, criam tudo como rascunho e nunca ativam campanha sem pedido explícito.
-- **Qualquer nicho, qualquer tipo de operação.** Vertical (o que a loja vende) e tipo de operação (como o cliente compra) vêm do dossiê ou do usuário; os padrões do plugin cedem ao dado da loja e, sem dado, a `shared/tipos-de-operacao.md`. Exemplos de moda, pet ou qualquer outro nicho nas skills são ilustração.
-- **Uma campanha, um brief, uma voz.** Toda peça (email, WhatsApp, SMS, push, onsite) nasce do mesmo `message brief` e fala com a mesma voz (`voz-<slug>.md`, método em `shared/copywriting.md`); só o `adstart-journey-builder` cria campanhas e nós. Uma skill de peça que "já cria a campanha" quebra o contrato; peças da mesma campanha com tratamento, assinatura ou oferta diferentes não passam do portão 3.
-- **Nomes padrão** (`shared/message-brief.md`): audiência `<Loja> | <Segmento ou gatilho> | <recorte>`; campanha e template `<Loja> | <Objetivo> | <Variante ou data>`.
-- **Base obrigatória.** Status de pedido (aguardando pagamento, aprovado, despachado, entregue, cancelado) e carrinho abandonado entram na proposta sempre que ainda não existem na Adstart, antes de qualquer outra jornada e fora da nota de priorização; dependência de dado vira pendência, não exclusão. O MCP não tem gatilho de status de pedido: a jornada é uma audiência por status (relação `orders`, `status` + `date inLast 2 days`) com uma campanha `continuous` + `newMembersOnly` cada (grafo 0 do journey-builder).
-- **O que o usuário já tem, vale.** Arquivo com `origem: importado` ou `declarado` (de `adstart-crm-import`) não se refaz por idade nem se "melhora" por conta própria; a tabela "Segmentos do usuário" do dossiê, quando existe, manda nos nomes e nas regras de segmento de todas as skills (`shared/rfm-e-segmentos.md`). O que o plugin faria diferente vai para "Observações do plugin" em `importacao-<slug>.md`.
-- **Nada inventado.** Preço, cupom, margem, prazo e benefício só com dado real (do MCP, do usuário ou do site). Estimativas de receita potencial sempre carregam as premissas ao lado; as premissas padrão do plugin estão em `shared/politica-de-oferta.md`.
-- **Projete o `return`** de todo `execute`: várias respostas do MCP (catálogo do builder, `list_email_templates`, bases de conhecimento, popups) têm centenas de KB.
-- **Datas em UTC com `Z`** em todo resource (`2026-09-01T03:00:00.000Z`); a hora local de Brasília é UTC-3.
-- **Exportações são assíncronas**: `execute` devolve `requestId`, `check_resource` devolve `downloadUrl` com validade de 10 minutos; baixe na hora.
-- **Qualquer loja, a loja certa.** Nenhuma skill conhece uma loja de antemão: o business vem de `list_businesses` (o que o acesso da pessoa libera), ela escolhe em qual ou quais atua e a escolha fica salva em `adstart-lojas.md`, na pasta de trabalho (`shared/lojas.md`). Com mais de uma loja, uma por vez, com arquivos separados por `<slug>`; ids e dados não atravessam lojas. Loja sem pedidos se reconhece pelos dados e vira relatório de prontidão.
-
-## Verificar antes de usar
-
-O que cada skill **não pôde confirmar pelo MCP** em 16 out 2026 (a conta usada no teste não tinha pedidos e várias actions só foram lidas, não executadas). Antes do primeiro uso numa loja em operação, teste o item e registre o resultado no arquivo da skill.
-
-| Skill | A verificar |
+| Assunto | Referência |
 |---|---|
-| `adstart-journey-builder` | Shape de `edgeOptions` na criação (inferido `{ decisionEdgeValue: true \| false }`); campo de entrada do `metadata` dos nós de decisão `audience` e `hasCustomObjectRecord`; shape das edges de nós A/B (`abTestVariantsCount`). Procedimento: criar o primeiro ramo, ler o grafo, corrigir com `update_message_campaign_edge`; se rejeitar, interface |
-| `adstart-onsite` | `triggerConfig` dos tipos `scroll` e `inactivity` (formato do `value`); formato de `pages` e `urlPatterns` em `locationMode` `specific`/`pattern`; `style` raiz do popup (vindo de popups reais, não do catálogo). Conferir com `get_onsite_popup` após criar |
-| `adstart-whatsapp-template` | Regras da Meta (caixa alta, placeholders nas pontas, categoria) não são validadas pelo backend na criação; `footer` de opt-out automático assumido pelos templates listados, não é campo de entrada; criação real não testada |
-| `adstart-sms-template` | Encoding GSM-7 vs UCS-2 (o MCP não informa; templates existentes são sem acento); tipos de `bodyVariables` além de `customerFirstName` no envio de SMS; ausência de link curto e de opt-out; criação real não testada |
-| `adstart-push-template` | `badge` não devolvido por `list_push_templates`; limites de 40/90 caracteres são referência de plataforma, não do MCP; `cartLink` na `url` não verificado; criação real não testada |
-| `adstart-email-template` | `edgeOptions` da seção 7 do `mcp-workflow.md` (mesmo item do journey-builder); publicação de template só na interface |
-| `adstart-knowledge-base-curator` | Se `update_knowledge_base` preserva campos opcionais omitidos (reenvie tudo até confirmar); nota de base nova pode levar horas |
-| `adstart-cx-review` | Forma dos nós de `get_message_campaign_graph` no código do modo A (lê `booleanDecisionFilter` e `chatTagId`, verificados pelo journey-builder; o resto é melhor esforço); reconhecimento de cabeçalhos de exportações reais (só Octadesk sintético testado; use `map.json`); capability de conversas quando surgir (modo C) |
-| `adstart-performance-review` | Formato de `result_json` (Meta, Google) e `row_json` (GA4) não verificado (conta de teste sem credenciais: `failed` nas três); nomes de métricas do GA4 (`itemViewEvents`, `addToCarts`, `checkouts`, `ecommercePurchases`) e campos do Meta podem ser rejeitados pela API; `account_timezone_*` em `campaign_day`; `paid_price` lido como valor da linha (premissa herdada do dossiê). Verificado em 22 out 2026: `benchmark_snapshots` com 22 `metric_key` e um único setor |
-| `adstart-campaign-review` | Métricas por popup (só agregadas em `navigation_event_metrics`); fuso de `full_timestamp` (tratado como UTC por premissa); eventos `whatsapp-*` sem `message_campaign_id` |
-| `adstart-brand-voice` | Shape do `document` devolvido por `list_email_templates` varia entre templates do editor e do builder: a extração de texto em `references/extracao.md` é melhor esforço e cai para o `html` sem tags; `updatedAt`/`createdAt` para ordenar os publicados não confirmados; só leitura, nada a criar |
-| `adstart-audience-explorer`, `adstart-audience-builder` | Contagens de RFM e de compra zeradas no teste (conta sem pedidos): a forma dos filtros validou, mas os totais só serão confirmados em conta com pedidos; `rfmCategory` veio `null` no preview |
-| `adstart-business-360`, `adstart-catalog-intel` | `productType`/`googleProductCategory` vieram `null` (existem no contrato); `list_product_inventory` com `total: 0` mesmo com integração; cruzamento `platformSkuId` × `itemId` do feed não garantido |
+| Contexto da loja (primeira conversa, material de outra ferramenta) | `contexto.md` |
+| Estratégia, metas, quais automações ligar, cadeia de pedidos amplos | `estrategia.md` |
+| Calendário comercial, briefs, ofertas, cupons, frequência | `calendario-e-ofertas.md` |
+| Audiências, segmentos, RFM nativo | `audiencias.md` |
+| Automações e campanhas multicanal | `jornadas.md` |
+| Email (com exemplos de boas-vindas, navegação e promoção) | `email.md`, `email-exemplo-*.json` |
+| WhatsApp, SMS, push do site e do app | `whatsapp-sms-push.md` |
+| Popups e peças no site | `onsite.md` |
+| Tom de voz e copy | `voz-e-copy.md` |
+| Catálogo, mais vendidos, estoque, CDP | `catalogo-e-cdp.md` |
+| Atendimento: conversas, CSAT, QA, motivos, respostas prontas | `atendimento.md` |
+| Bases de conhecimento da IA e voz do cliente | `bases-de-conhecimento.md` |
+| Diagnóstico, vendas, recompra, coortes, resultado de campanhas, A/B, atribuição | `analises.md` |
+| Várias lojas (agência ou grupo), auditoria, relatório executivo | `carteira.md` |
+| Plano interativo em HTML com prévia das peças | `plano-html.md` |
+| Uso do MCP, exportações, leitura de CSV, limites | `mcp.md` |
 
-## Como testar uma skill deste plugin
+## Como funciona
 
-Cada skill tem `evals/evals.json` com prompts realistas. Para avaliar com o skill-creator: `anthropic-skills:skill-creator` (seção "Running and evaluating test cases"), salvando os resultados em `adstart-crm-workspace/<skill>/iteration-N/`. Checagem rápida de integridade: `python3 -c "import json,glob; [json.load(open(f)) for f in glob.glob('skills/*/evals/evals.json')]"`.
+- **Contexto primeiro.** Toda conversa começa pelo contexto da loja: o arquivo `contexto-da-loja` do projeto ou, se não houver, um contexto montado pela skill a partir do site e da Adstart, entregue como `contexto-da-loja.docx` para o usuário salvar no projeto.
+- **Uma loja por vez.** O `businessId` vem do contexto ou de `list_businesses`; dados de lojas diferentes nunca se misturam, exceto em pedidos de carteira.
+- **Pedidos amplos em portões.** "Monta meu CRM" segue diagnóstico → estratégia → calendário e oferta → audiências → peças → automação → review, parando em quatro portões de aprovação: plano, oferta e regras, peças, criação na Adstart. A partir do portão 2 o plano vai também como página HTML interativa na marca da loja.
+- **Nada vai ao ar pela skill.** Toda alteração na Adstart exige pedido e confirmação e nasce como rascunho ou `in-edition`. Ativar campanha, publicar email ou popup e enviar disparo ficam sempre com o usuário, na interface da Adstart. A única exceção é o template de WhatsApp, que vai para aprovação da Meta ao ser criado (aprovação não é envio).
+- **Dados pessoais protegidos.** A skill trabalha com contagens e agregados; nome, email, telefone e CPF não voltam para a conversa.
+
+## Quem já roda CRM
+
+Não precisa do caminho inteiro: diga na primeira mensagem que já opera CRM (ou de qual ferramenta está vindo) e traga o material que tiver. A skill aproveita esse material para montar o contexto, consulta na Adstart o que já existe (automações, campanhas, audiências, templates) antes de propor algo, e não recria o que já roda. Para uma peça só ("escreve um email de carrinho abandonado"), ela vai direto à peça, sem estratégia.
+
+## Pré-requisitos
+
+- MCP da Adstart conectado com o login de quem usa (ver `INSTALL.md`).
+- Python 3 para os scripts (`contexto_docx.py`, `montar_plano.py`, `validate_document.py`). Sem execução de código, a skill entrega o conteúdo na conversa e as análises ficam no modo leve, com o que o MCP agrega.
+- Acesso web para montar o contexto e a voz da loja a partir do site.
