@@ -6,30 +6,20 @@ A partir da versão 1.3.3, o plugin traz **uma skill só**, `adstart`, no lugar 
 
 ## Estrutura
 
-```
-adstart-crm/
-├── README.md                 # este arquivo
-├── INSTALL.md                # como instalar no Claude e no ChatGPT/Codex
-├── LICENSE
-├── plugin.json               # manifesto para o diretório (com a extensão com.openai)
-├── .claude-plugin/           # manifesto e ícone do Claude
-├── .codex-plugin/            # manifesto do Codex/ChatGPT
-├── .mcp.json                 # MCP da Adstart (https://mcp.adstart.cloud/mcp) para o Claude Code e o Codex
-├── mcp.json                  # MCP da Adstart com login OAuth, para o pacote do diretório
-├── mcp.openai.json           # MCP com o cliente OAuth da OpenAI, para o pacote do diretório público da OpenAI
-├── assets/icon.png
-└── skills/
-    └── adstart/
-        ├── SKILL.md              # regras, começo de cada conversa, mapa de assuntos, entregas
-        ├── references/           # um arquivo por assunto (ver abaixo)
-        ├── scripts/
-        │   ├── contexto_docx.py      # gera o contexto-da-loja.docx
-        │   ├── montar_plano.py       # gera o plano-{loja}.html interativo
-        │   └── validate_document.py  # pré-voo dos templates de email
-        └── assets/
-            ├── plano.html            # template da página do plano
-            └── plano-exemplo.json    # exemplo de entrada do plano
-```
+- `README.md`: este arquivo.
+- `INSTALL.md`: como instalar no Claude e no ChatGPT/Codex.
+- `LICENSE`.
+- `plugin.json`: manifesto para o diretório (com a extensão `com.openai`).
+- `.claude-plugin/`: manifesto e ícone do Claude.
+- `.codex-plugin/`: manifesto do Codex/ChatGPT.
+- `.mcp.json`: MCP da Adstart (`https://mcp.adstart.cloud/mcp`) para o Claude Code e o Codex.
+- `mcp.json`: MCP da Adstart no formato do manifesto do diretório.
+- `assets/`: ícone do plugin.
+- `skills/adstart/`: a skill.
+  - `SKILL.md`: regras, começo de cada conversa, mapa de assuntos, entregas.
+  - `references/`: um arquivo por assunto (ver abaixo).
+  - `scripts/`: geram o contexto da loja em Word e o plano em HTML, e fazem o pré-voo dos templates de email.
+  - `assets/`: template e exemplo do plano em HTML.
 
 ## O que a skill cobre
 

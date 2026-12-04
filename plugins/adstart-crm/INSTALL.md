@@ -8,13 +8,7 @@ A skill lê e cria coisas na Adstart pelo MCP, em `https://mcp.adstart.cloud/mcp
 
 **Claude Code.** O MCP já vem no plugin, em `.mcp.json`. Depois de instalar, rode `/mcp`, escolha `plugin:adstart-crm:adstart` e faça login no navegador. O login vale para as próximas sessões. Se você já tinha um MCP `adstart` adicionado à mão, remova com `claude mcp remove adstart` para não ficar com duas conexões.
 
-**Codex.** O plugin declara o servidor `adstart` em `mcp.json`. Depois de instalar, abra uma conversa nova e confira a conexão em `/mcp` no terminal ou nas configurações do app. Para uma conexão local configurada à mão, use o ID do cliente OAuth que a Adstart cadastrou para o Codex:
-
-```bash
-codex mcp add adstart --url https://mcp.adstart.cloud/mcp --oauth-client-id "ID_DO_CLIENTE"
-```
-
-O cliente precisa aceitar o callback que o Codex informar. Para refazer o login da conexão manual, rode `codex mcp login adstart`.
+**Codex.** O plugin declara o servidor `adstart` em `mcp.json`. Depois de instalar, abra uma conversa nova, confira a conexão em `/mcp` no terminal ou nas configurações do app e faça login com a sua conta da Adstart.
 
 **Claude e ChatGPT no navegador e no app.** O MCP entra como conector, nas configurações de conectores de cada um, com a mesma URL e o mesmo login.
 
@@ -36,15 +30,7 @@ claude plugin install adstart-crm@adstart
 
 Para receber versões novas: `claude plugin marketplace update adstart`.
 
-A skill entra com o prefixo do plugin: `adstart-crm:adstart`. Para testar sem instalar, a partir de um clone do repositório:
-
-```bash
-git clone https://github.com/adstart-team/adstart-plugin.git
-```
-
-```bash
-claude --plugin-dir ./adstart-plugin/plugins/adstart-crm
-```
+A skill entra com o prefixo do plugin: `adstart-crm:adstart`.
 
 ## 3. ChatGPT e Codex
 
@@ -66,7 +52,7 @@ No app do ChatGPT para computador, reinicie o app, abra Plugins, escolha a fonte
 
 Para liberar o plugin para o workspace inteiro (só quem é admin do workspace): no ChatGPT, abra Plugins, entre em Personal, abra o menu de três pontos do plugin, escolha Publish e marque os papéis que terão acesso.
 
-Para enviar uma versão ao [diretório público da OpenAI](https://platform.openai.com/plugins), inclua `mcp.openai.json` no ZIP com o nome `mcp.json` na raiz do pacote. Esse manifesto declara o cliente OAuth hospedado pela OpenAI. O marketplace local lê o `mcp.json` do repositório.
+O envio ao [diretório público da OpenAI](https://platform.openai.com/plugins) usa um pacote próprio, montado fora deste repositório, com o `mcp.json` que declara o cliente OAuth da OpenAI. O marketplace local lê o `mcp.json` do repositório.
 
 ## 4. Em outros agentes
 
